@@ -47,6 +47,16 @@ _TR_ASCII_WORDS: frozenset[str] = frozenset({
     "icin", "olan", "gibi", "kadar", "sonra", "once", "daha", "en", "az", "tam",
     "varsayilan", "otomatik", "manuel", "kilitli", "koruma", "uyumlu",
 })
+_ECHO_STOPWORDS: frozenset[str] = frozenset({
+    "olarak", "kadar", "sonra", "önce", "diğer", "bütün", "kendi", "ancak",
+    "fakat", "çünkü", "ayrıca", "değil", "vardır", "sağlar", "bulunur", "karşı",
+    "doğru", "yanlış", "sadece", "yalnızca", "birlikte", "şekilde", "tarafından",
+    "herkes", "birçok", "hiçbir", "olmadan", "yerine", "örneğin", "mesela",
+    "artık", "henüz", "zaten", "belki", "mutlaka", "böylece", "üzerinde",
+    "üzerinden", "içinde", "arasında", "küçük", "büyük", "yüksek", "düşük",
+    "farklı", "birer", "kendi", "ister", "hemen", "şimdi", "bugün", "yarın",
+})
+_HTML_ENTITY_SEMI_RE = re.compile(r"&[A-Za-z0-9#]{1,12};")
 _TR_PARTICIPLE_RE = re.compile(r"\b[a-zçğıöşü]{4,}(?:yan|yen|an|en|dığı|diği|duğu|düğü|tığı|tiği|tuğu|tüğü)\b")
 # Parantez içinde İngilizce çeviri/terim çiftlemesi: (*burstiness*), (search intent), (Rule of Three)
 _EN_GLOSS_RE = re.compile(r"\(\s*\*?([A-Za-z][A-Za-z\-]{2,}(?:\s+[A-Za-z][A-Za-z\-]{1,}){0,3})\*?\s*\)")
@@ -553,6 +563,53 @@ def analyze_text(
             punct_issue_count += 1
             penalty += tc_penalty
 
+    # 6g. Noktalı virgül (;) kaçışı (AI'ın uzun tire yasağı sonrası soğuk ';' bağlama refleksi)
+    entity_semi_positions = {m.end() - 1 for m in _HTML_ENTITY_SEMI_RE.finditer(raw)}
+    semi_positions: list[int] = []
+    short_splice_pos: int | None = None
+    for seg in re.finditer(r"[^.!?\n]+[.!?]?", masked):
+        chunk = seg.group(0)
+        stripped_chunk = chunk.strip()
+        if not stripped_chunk or stripped_chunk.startswith("|") or stripped_chunk.startswith("#"):
+            continue
+        seg_semis = [
+            seg.start() + m.start()
+            for m in re.finditer(r";", chunk)
+            if (seg.start() + m.start()) not in entity_semi_positions
+        ]
+        if not seg_semis:
+            continue
+        semi_positions.extend(seg_semis)
+        # TDK'ye göre virgüllü grupları ayırmayan kısa cümle içi ';' kaçışı (özellikle tanıtım/teknik metinlerde)
+        if short_splice_pos is None and len(seg_semis) == 1 and ctx in ("pazarlama", "teknik", "genel"):
+            rel_idx = seg_semis[0] - seg.start()
+            right_part = chunk[rel_idx + 1:]
+            if len(_WORD_RE.findall(chunk)) <= 28 and "," not in right_part:
+                short_splice_pos = seg_semis[0]
+
+    raw_sent_est = max(1, len(_split_sentences(masked)))
+    if semi_positions and (
+        ctx in ("ui", "sosyal")
+        or (len(semi_positions) >= 2 and len(semi_positions) / raw_sent_est >= 0.35)
+        or short_splice_pos is not None
+    ):
+        flag_pos = short_splice_pos if short_splice_pos is not None else semi_positions[0]
+        punct_issue_count += 1
+        add_issue(
+            severity="warning",
+            category="punctuation",
+            code="SEMICOLON_ESCAPE",
+            message=(
+                f"Noktalı virgül (;) kaçışı tespit edildi ({len(semi_positions)} adet); "
+                "akışı soğuklaştırıyor."
+            ),
+            suggestion="Noktalı virgülü kaldır; akışa göre 've', virgül veya nokta ile iki net cümle kur.",
+            issue_penalty=5,
+            start=flag_pos,
+            end=flag_pos + 1,
+            rule_ref="docs/ai-slop-arastirma-en-tr.md",
+        )
+
     # 7. Cümle Ritim (Burstiness), Mekanik Geçişler ve Gizli Özne Analizi
     sentences = _split_sentences(masked)
     words = _WORD_RE.findall(masked)
@@ -632,6 +689,50 @@ def analyze_text(
             issue_penalty=8,
             rule_ref="docs/yazim-stilleri-ve-baglamlar.md",
         )
+
+    # 7b. Aynı cümlede gereksiz kelime/sıfat tekrarı (örn. 'Türkçe metinlerdeki ... akıcı Türkçe metin')
+    echo_hits = 0
+    for seg in re.finditer(r"[^.!?\n]+[.!?]?", masked):
+        chunk = seg.group(0)
+        stripped_chunk = chunk.strip()
+        if (
+            not stripped_chunk
+            or stripped_chunk.startswith("#")
+            or stripped_chunk.startswith("|")
+            or "->" in stripped_chunk
+        ):
+            continue
+        tok_matches = list(_WORD_RE.finditer(chunk))
+        seen_pos: dict[str, int] = {}
+        for idx, tm in enumerate(tok_matches):
+            w_low = tr_lower(tm.group(0))
+            if (
+                len(w_low) < 5
+                or not w_low.isalpha()
+                or set(w_low) == {"x"}
+                or w_low in _ECHO_STOPWORDS
+                or _is_locked(w_low, locked_low)
+            ):
+                continue
+            prev_idx = seen_pos.get(w_low)
+            if prev_idx is not None and 2 <= (idx - prev_idx) <= 18:
+                orig_word = raw[seg.start() + tm.start():seg.start() + tm.end()]
+                add_issue(
+                    severity="warning",
+                    category="rhythm",
+                    code="SAME_SENTENCE_WORD_ECHO",
+                    message=f"Aynı cümlede '{orig_word}' sözcüğü gereksiz yere tekrarlanmış.",
+                    suggestion=f"Bağlam zaten belli olduğu için ikinci '{orig_word}' tekrarını çıkar veya cümleyi sadeleştir.",
+                    issue_penalty=5,
+                    start=seg.start() + tm.start(),
+                    end=seg.start() + tm.end(),
+                    rule_ref="docs/ai-slop-arastirma-en-tr.md",
+                )
+                echo_hits += 1
+                break
+            seen_pos[w_low] = idx
+        if echo_hits >= 2:
+            break
 
     # 8. Hitap Tutarlılığı (Sen vs Siz)
     sen_matches = list(SEN_TONE_RE.finditer(masked_low))

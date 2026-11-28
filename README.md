@@ -2,7 +2,7 @@
 
 # Türkçe AI Slop Temizleyici
 
-**Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve TDK kuralları çerçevesindeki yazım hatalarını temizler ve sıfırdan akıcı metinler yazdırır. İçerik için anahtar kelime araştırır, kullanmaya karar verdiği en uygun SEO kelimelerini bozmadan temizlik yapar ve sade bir HTML sayfasında metin seçip yorumlayarak adım adım düzeltmeni sağlar.**
+**Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve TDK kurallarına göre yazım hatalarını temizler, sıfırdan akıcı metinler yazdırır. İçerik için anahtar kelime araştırır, seçtiği en uygun SEO kelimelerini bozmadan temizlik yapar ve sade bir HTML sayfasında metin seçip yorumlayarak adım adım düzeltmeni sağlar.**
 
 <p>
   <strong>Türkçe</strong> ·
@@ -39,7 +39,7 @@ Bu eklenti, tahmin yürüten "AI dedektörlerine" güvenmez. TDK Güncel Yazım 
 
 - **Türkçe AI Slop ve Düz Çeviri Denetleyicisi (`analyze`):**
   - 85'ten fazla Türkçe AI şişirme klişesini (`benzersiz bir deneyim`, `dünyasına adım at`, `bir üst seviyeye taşı`, `oyunun kurallarını değiştiren`, `parmaklarının ucunda`, `keşfetmeye hazır mısın`, `önem arz etmektedir`, `kritik bir rol oynuyor`) yerini gösterip somut düzeltme önerisiyle yakalar.
-  - İngilizceden düz çevrilmiş kalıpları ve mekanik AI alışkanlıklarını tespit eder: `günün sonunda`, `anlam ifade ediyor`, `sadece X değil, aynı zamanda Y`, üçlü soyut sıfat dizilimi (*Rule of Three*), gereksiz yardımcı fiiller (`analiz gerçekleştirmek`, `katkı sağlamak`, `deneyim sunmak`), aşırı edilgen çatı, gereksiz zamir tekrarı, art arda gelen robotik geçişler ve hep aynı uzunlukta giden tekdüze cümleler.
+  - İngilizceden düz çevrilmiş kalıpları ve mekanik AI alışkanlıklarını tespit eder: `günün sonunda`, `anlam ifade ediyor`, `sadece X değil, aynı zamanda Y`, üçlü soyut sıfat dizilimi (*Rule of Three*), gereksiz yardımcı fiiller (`analiz gerçekleştirmek`, `katkı sağlamak`, `deneyim sunmak`), İngilizce yön sırası (`üst sağdaki -> sağ üstteki`), sıkışık kısaltma tamlamaları (`TDK yazım hataları`), noktalı virgül kaçışı, aynı cümle içi kelime tekrarı, aşırı edilgen çatı, gereksiz zamir tekrarı, mekanik geçiş açılışları ve tekdüze cümle ritmi.
 - **Türkçe İçerik Anahtar Kelime Araştırıcısı ve SEO Optimizasyonu (`research-keywords`, `optimize-keywords`):**
   - Konun için Google TR arama önerileri (`hl=tr&gl=tr`), Wikipedia TR başlıkları ve kullanıcıların arama amacına göre (**bilgi arayan, kıyaslayan, satın almaya hazır**) gruplanmış ana, destekleyici ve uzun kuyruk (long-tail) anahtar kelimeleri çıkarır (`--offline` ile çevrim dışı da çalışır).
   - Mevcut metni Türkçenin ek ve yumuşama yapısına uygun biçimde (`bütçe takibi` -> `bütçe takibini`, `kitap` -> `kitabı`) tarar: `H1` başlık, `H2/H3` alt başlıklar, ilk 100 kelime yerleşimi, yoğunluk ve anahtar kelime yığılması (stuffing) varsa uyarır.

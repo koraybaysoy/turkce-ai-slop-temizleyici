@@ -37,6 +37,10 @@ Ayrıntılı EN + TR araştırma için: `docs/ai-slop-arastirma-en-tr.md`.
 - Mekanik geçiş açılışları (`Öte yandan,`, `Bununla birlikte,`, `Bunun yanı sıra,`, `Sonuç olarak,`, `Özetlemek gerekirse,`) -> tek kullanımda bile sadeleştir veya bağlaçsız aç.
 - Dev sıfat-fiil zinciri (35+ kelimelik tek cümlede 3+ `-en/-an` ortacı) -> 2-3 kısa ve net cümleye böl.
 - Parantez içi İngilizce karşılık yığılması (3+ kez `(*burstiness*)`, `(*search intent*)`) -> yalnızca zorunlu teknik terimleri bırak.
+- Noktalı virgül (`;`) kaçışı (uzun tire yerine kısa cümleleri `;` ile soğuk bağlamak) -> `ve`, virgül veya nokta ile iki net cümle kur.
+- Aynı cümle içi kelime/sıfat tekrarı (*"Türkçe metinlerdeki ... akıcı Türkçe metin"*) -> ikinci tekrarı sil.
+- Sıkışık kısaltma tamlaması (`TDK yazım hataları`) ve ağır resmi bağlayıcılar (`çerçevesindeki`, `doğrultusunda`, `bazında`) -> `TDK kurallarına göre yazım hataları` gibi açık ve hafif Türkçe kur.
+- İlk cümlede okurun tanımadığı içeriden ürün jargonu (`kilitlediğin...`) -> önce işlevi sade dille anlat.
 - Tekdüze cümle boyları -> kısa (4-8 kelime) ve açıklamalı (14-22 kelime) cümleleri karıştır.
 - Zorunlu özet kapanışı (*"Sonuç olarak..."*) ve sahte-derin aforizma bitişleri -> son somut fikirle bitir.
 - Kalın-ilk madde şablonu yığını (`- **Başlık:** ...`) ve başlıklarda dekoratif emoji.

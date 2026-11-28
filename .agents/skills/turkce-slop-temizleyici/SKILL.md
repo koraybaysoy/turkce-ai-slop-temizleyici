@@ -47,13 +47,14 @@ Gerektiğinde şu kılavuzlara başvur:
    - `deneyim sunmak / olanak tanımak` -> doğrudan etken eylem fiili kullan (`hesaplar`, `kaydeder`, `böler`)
    - İngilizce yön ve ürün düz çevirilerini temizle (`üst sağdaki` -> `sağ üstteki`, `doğal destek` -> `hazır`, `artımlı revizyon` -> `adım adım düzeltme`, `yüzer menü` -> `metnin üstünde açılan küçük menü`)
    - 35+ kelimelik zincirleme sıfat-fiil cümlelerini 2-3 kısa cümleye böl ve gereksiz parantez içi İngilizce karşılıkları (`(*burstiness*)`, `(*search intent*)`) at.
+   - Sıkışık kısaltma tamlamalarını aç (`TDK yazım hataları` -> `TDK kurallarına göre yazım hataları`), ürün metinlerinde ağır rapor bağlayıcılarını (`çerçevesindeki`, `doğrultusunda`, `bazında`) sadeleştir ve ilk cümlede okurun tanımadığı içeriden jargon kullanma.
 4. **Gizli Özne ve Etken Çatı:** Türkçede fiil çekimi özneyi zaten taşır; gereksiz `Sen / Siz / Biz / O` zamirlerini tekrarlama. `tasarlanmıştır / sunulmaktadır / sistem tarafından gerçekleştirilmiştir` yerine canlı etken fiiller kur.
 5. **Hitap Tutarlılığı (`sen` vs `siz`):** Tüm metin veya arayüz boyunca tek bir hitap dili tut. Bir cümlede `sen`, diğerinde `siz` deme.
 6. **TDK İmla ve Noktalama Disiplini:**
    - `de/da`, `ki` (SOMBAHÇEMİ hariç) ve `mi` ayrı yazılır (`ya da`, `hem de`, `değil mi`, `her şey`, `hiçbir`, `art arda`, `iş birliği`, `fark etmek`).
    - Yapım ekli özel adlara ve kurum adlarına kesme işareti konmaz (`Türkçenin`, `Türkçede`, `Türk Dil Kurumuna`); `TDK'nin` / `TDK'ye` okunuşa göre ayrılır.
-   - `ve`, `veya`, `yahut`, `ya da` bağlaçlarından önce virgül konmaz; başlıklarda İngilizce gibi Her Kelimeyi Büyük Yazma (TDK cümle düzeni kullan).
-7. **Ritim (Burstiness) ve Doğal Bağlaçlar:** Üst üste aynı uzunlukta cümle kurma; paragrafları art arda `Ayrıca,`, `Bununla birlikte,`, `Öte yandan,`, `Sonuç olarak,` diye açma. Çoğu zaman bağlaçsız iki somut cümle en doğal akışı verir.
+   - `ve`, `veya`, `yahut`, `ya da` bağlaçlarından önce virgül konmaz; başlıklarda İngilizce gibi Her Kelimeyi Büyük Yazma (TDK cümle düzeni kullan); uzun tire yerine refleksle noktalı virgül (`;`) yığma.
+7. **Ritim (Burstiness), Tekrar ve Doğal Bağlaçlar:** Üst üste aynı uzunlukta cümle kurma; aynı cümle içinde bağlamı zaten belli olan sıfat/kelimeyi yineleme (`Türkçe metinlerdeki ... Türkçe metin`); paragrafları art arda `Ayrıca,`, `Bununla birlikte,`, `Öte yandan,`, `Sonuç olarak,` diye açma. Çoğu zaman bağlaçsız iki somut cümle en doğal akışı verir.
 8. **Kilitli Terim Koruması (`locked_terms`) ve Taşınabilirlik Testi:** Kilitlenen SEO/ASO/marka terimlerini tek harf bozmadan koru. Başka bir ürüne aynen yapışabilen boş cümleleri sil.
 
 ---

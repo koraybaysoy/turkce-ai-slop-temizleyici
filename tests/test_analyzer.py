@@ -171,3 +171,41 @@ def test_dogfooded_translationese_direction_order_gloss_and_overlong_chain() -> 
     )
     o_res = analyze_text(overlong, context="pazarlama")
     assert any(i.code == "OVERLONG_SENTENCE_CHAIN" for i in o_res.issues)
+
+
+def test_semicolon_escape_word_echo_compressed_stack_and_formal_filler() -> None:
+    # 1. Eski hero taslağı: noktalı virgül kaçışı + aynı cümlede 'Türkçe' tekrarı + sıkışık 'TDK yazım hataları'
+    stiff = (
+        "Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve "
+        "TDK yazım hatalarını temizler; sıfırdan akıcı Türkçe metin yazdırır."
+    )
+    res = analyze_text(stiff, context="teknik")
+    codes = {i.code for i in res.issues}
+    assert "SEMICOLON_ESCAPE" in codes
+    assert "SAME_SENTENCE_WORD_ECHO" in codes
+    assert "COMPRESSED_NOUN_STACK" in codes
+
+    # 2. Resmi dolgu sözcüğü ('çerçevesindeki') ürün/teknik metinde uyarır, kurumsalda izin verir
+    formal_draft = "TDK kuralları çerçevesindeki yazım hatalarını temizler."
+    f_tech = analyze_text(formal_draft, context="teknik")
+    f_corp = analyze_text(formal_draft, context="kurumsal")
+    assert any(i.code == "FORMAL_FILLER_CONNECTOR" for i in f_tech.issues)
+    assert not any(i.code == "FORMAL_FILLER_CONNECTOR" for i in f_corp.issues)
+
+    # 3. Temizlenmiş insan editli hero cümlesi + Türkçe ikilemeler + TDK virgüllü noktalı virgül grubu
+    clean_hero = (
+        "Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve "
+        "TDK kurallarına göre yazım hatalarını temizler, sıfırdan akıcı metinler yazdırır. "
+        "İçerik için anahtar kelime araştırır, seçtiği en uygun SEO kelimelerini bozmadan "
+        "temizlik yapar ve sade bir HTML sayfasında metin seçip yorumlayarak adım adım düzeltmeni sağlar."
+    )
+    c_res = analyze_text(clean_hero, context="teknik")
+    assert c_res.passed
+    assert c_res.score == 100
+    assert c_res.issues == []
+
+    # 4. Geçerli TDK virgüllü öbek ayrımı (';' sonrası virgül var) ve '&amp;' HTML entity yanlış alarm vermemeli
+    tdk_valid = "Pazardan elma, armut; manavdan ıspanak, pırasa aldım. A &amp; B birlikte çalışır."
+    v_res = analyze_text(tdk_valid, context="blog")
+    assert not any(i.code == "SEMICOLON_ESCAPE" for i in v_res.issues)
+    assert not any(i.code == "SAME_SENTENCE_WORD_ECHO" for i in v_res.issues)

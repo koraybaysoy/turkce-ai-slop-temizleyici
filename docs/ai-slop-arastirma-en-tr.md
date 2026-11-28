@@ -39,7 +39,7 @@ Büyük dil modellerinin eğitim verisinin ağırlığı İngilizce olduğu içi
 
 ### 3.1. Türkçeye Sızan İngilizce Kalıplar (Calques)
 
-| AI Slop / Çeviri Kokusu | İngilizce Kaynağı | Doğal Türkçe Karşılığı |
+| AI Slop / Düz Çeviri | İngilizce Kaynağı | Doğal Türkçe Karşılığı |
 | :--- | :--- | :--- |
 | `günün sonunda` | *at the end of the day* | `sonuçta`, `özetle` (veya tamamen sil) |
 | `sadece X değil, aynı zamanda Y` | *not just X, but also Y* | Doğrudan `Y` gerçeğini söyle |
@@ -54,7 +54,7 @@ Büyük dil modellerinin eğitim verisinin ağırlığı İngilizce olduğu içi
 | `benzersiz / eşsiz / kusursuz bir deneyim` | *a unique / seamless experience* | Ne yaptığını ve sonucunu yaz |
 | `günümüzün hızla değişen dijital dünyasında` | *in today's fast-paced digital world* | Sil, ilk cümlede meseleye gir |
 
-### 3.2. Türkçenin Yapısını Bozan 10 Düz Çeviri ve Sözdizimi Alışkanlığı
+### 3.2. Türkçenin Yapısını Bozan 13 Düz Çeviri ve Sözdizimi Alışkanlığı
 1. **Gereksiz Zamir Yığılması (Pro-Drop İhlali):** Türkçe fiiller kişiyi zaten bildirir. *"Sen hesabını açarsın. Sen dosyalarını yüklersin."* yerine *"Hesabını aç, dosyalarını yükle."*
 2. **Aşırı Edilgen Çatı:** *"Sistem tarafından analiz edilmektedir"*, *"kullanıcılar için tasarlanmıştır"* gibi cansız yapılar yerine etken fiil: *"Araç metni tarar"*, *"Ekipler için hazırladık."*
 3. **Gereksiz Yardımcı Fiiller (`gerçekleştirmek`, `sağlamak`, `oluşturmak`, `sunmak`):**
@@ -70,6 +70,9 @@ Büyük dil modellerinin eğitim verisinin ağırlığı İngilizce olduğu içi
 8. **İngilizce Yön ve Terim Düz Çevirileri:** `üst sağdaki` -> `sağ üstteki` (`top-right`), `doğal destek` -> `hazır / yerleşik destek` (`native support`), `arama niyeti kümeleri` -> `arama amacına göre gruplanmış kelimeler`, `artımlı revizyon` -> `adım adım düzeltme` (`incremental revision`), `yüzer menü` -> `metnin üstünde açılan küçük menü` (`floating menu`), `keşif yolu` -> `dosya yolu` (`discovery path`), `alarmı üretir` -> `uyarır` (`raises an alert`), `sorunsuz entegrasyon` -> `ek ayar gerekmeden bağlanır`.
 9. **Parantez İçi İngilizce Çiftleme Yığılması:** Türkçe karşılığı zaten açıkken 3+ kez arka arkaya `(*burstiness*)`, `(*translationese*)`, `(*search intent*)` gibi parantez içi İngilizce karşılık dizmek yapay zeka çeviri izidir.
 10. **Dev Sıfat-Fiil Zinciri (35+ Kelimelik Tek Cümle):** *"...temizleyen; ...sunan; ...yürüten ... eklentisi"* gibi tek nefeste üç dört ortacı üst üste yığmak yerine 2-3 kısa ve net cümle kur.
+11. **Noktalı Virgül (`;`) Kaçışı:** Uzun tire (`—`) yasaklandığında modeller kısa ürün veya tanıtım cümlelerini refleks olarak noktalı virgülle birleştirir (*"hataları temizler; sıfırdan metin yazdırır"*). TDK'deki virgüllü öbek ayrımı dışında `;` yerine `ve`, virgül veya nokta kullan.
+12. **Aynı Cümlede Gereksiz Sıfat / Kelime Tekrarı:** Cümle *"Türkçe metinlerdeki..."* diye başlarken 10 kelime sonra tekrar *"akıcı Türkçe metin"* yazmak yapay zeka unutkanlığıdır. Bağlamı zaten kurduğun sıfatı aynı cümlede yineleme.
+13. **Sıkışık Kısaltma Tamlamaları ve Resmi Dolgu Bağlayıcılar:** `TDK yazım hataları` (*TDK'nin yaptığı hata?* gibi okunur) yerine `TDK kurallarına göre yazım hataları`; ürün ve web metinlerinde `çerçevesindeki`, `doğrultusunda`, `nezdinde`, `bazında` gibi ağır rapor sözcükleri yerine sade Türkçe karşılıklar kullan. İlk giriş cümlesinde okurun henüz tanımadığı içeriden özellik jargonu (`kilitlediğin...`) yerine doğrudan ne işe yaradığını anlat.
 
 ---
 
@@ -79,7 +82,7 @@ Büyük dil modellerinin eğitim verisinin ağırlığı İngilizce olduğu içi
 2. **Klişe ve Dolgu Ayıklama:** Taşınabilirlik testini geçemeyen tüm giriş, geçiş ve özet cümlelerini kes.
 3. **Türkçe Fiil ve Sözdizimi Onarımı:** Gereksiz zamirleri sil, edilgenleri etken yap, `gerçekleştirmek / sağlamak / sunmak` öbeklerini yalın Türkçe fiillere indirge, cümle uzunluklarını çeşitlendir.
 4. **TDK ve Noktalama Denetimi:** `de/da`, `ki`, `mi`, kesme işareti, virgül kuralları, 12. baskı sözlük yazımları ve hitap tutarlılığını (`sen`/`siz`) doğrula.
-5. **İnsan Döngüsü (Human-in-the-Loop) Artımlı İnceleme:** Yazarın sesini korumak için tek seferde tüm metni yeniden yazıp dayatmak yerine, etkileşimli HTML Stüdyosunda seçili parçalar üzerinden yorum ve rephrase varyantlarıyla `v1 -> v2 -> v3` ilerle.
+5. **İnsan Döngüsü (Human-in-the-Loop) Adım Adım İnceleme:** Yazarın sesini korumak için tek seferde tüm metni yeniden yazıp dayatmak yerine, etkileşimli HTML sayfasında seçili parçalar üzerinden yorum ve rephrase varyantlarıyla `v1 -> v2 -> v3` ilerle.
 
 ---
 

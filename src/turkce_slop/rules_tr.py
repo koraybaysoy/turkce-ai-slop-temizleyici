@@ -334,6 +334,31 @@ STRUCTURAL_REGEX_RULES: tuple[RegexRule, ...] = (
         rule_ref="docs/yazim-stilleri-ve-baglamlar.md",
         contexts=("kurumsal", "genel"),
     ),
+    RegexRule(
+        code="COMPRESSED_NOUN_STACK",
+        category="translationese",
+        severity="warning",
+        penalty=5,
+        message="Sıkışık kısaltma tamlaması anlam kayması yaratabilir (örn. 'TDK yazım hataları').",
+        suggestion="Kurum veya standartla ilişkiyi açık kur ('TDK kurallarına göre yazım hataları' veya 'TDK'ye aykırı yazım hataları').",
+        pattern=re.compile(
+            r"\b(?:tdk|gdpr|kvkk|iso|w3c|wcag)\s+(?:yazım|imla|noktalama|uyum|erişilebilirlik|güvenlik)\s+hata"
+        ),
+        rule_ref="docs/ai-slop-arastirma-en-tr.md",
+    ),
+    RegexRule(
+        code="FORMAL_FILLER_CONNECTOR",
+        category="translationese",
+        severity="info",
+        penalty=4,
+        message="Resmi/rapor tonu veren ağır bağlama sözcüğü tespit edildi.",
+        suggestion="Daha hafif ve doğrudan bir Türkçe karşılık seç ('çerçevesinde/doğrultusunda' -> 'göre', 'bazında' -> sadeleştir).",
+        pattern=re.compile(
+            r"\b(?:çerçevesinde(?:ki)?|doğrultusunda(?:ki)?|nezdinde(?:ki)?|mahiyetinde(?:ki)?|bazında(?:ki)?)\b"
+        ),
+        rule_ref="docs/yazim-stilleri-ve-baglamlar.md",
+        contexts=("ui", "pazarlama", "sosyal", "blog", "teknik"),
+    ),
 )
 
 ROBOTIC_TRANSITION_OPENERS: frozenset[str] = frozenset({

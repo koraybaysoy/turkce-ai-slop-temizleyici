@@ -56,6 +56,7 @@ Dönüşüm, değer önerisi, özellik açıklaması, App Store / Google Play li
   - Doğal: *Günlük harcamalarını 3 saniyede gir, ay sonunda paranın nereye gittiğini tek grafikte gör.*
 - **Keyword-Lock (Kilitli Terim Koruması):** SEO veya ASO için kilitlenen anahtar kelimeler temizlik sırasında silinmez, eş anlamlısıyla değiştirilmez; cümleye doğal biçimde yerleştirilir.
 - **Taşınabilirlik Testi:** Bir cümle başka herhangi bir rakip ürünün sayfasına hiç değiştirilmeden yapıştırılabiliyorsa o cümle boş dolgudur; sil veya somutlaştır.
+- **İlk Cümlede İçeriden Jargon Yasağı:** Ürünü ilk kez gören okura henüz tanımadığı iç terimleri (`kilitlediğin terimler`, `artımlı revizyon`) açıklama yapmadan verme; doğrudan ne işe yaradığını sade dille anlat.
 
 ### 2.4. `kurumsal` — E-posta, Teklif, B2B ve Rapor
 Mesleki yazışmalar, toplantı özetleri, müşteri yanıtları ve yönetim raporları.
@@ -96,7 +97,7 @@ HTML Stüdyosu ve ajan araçları seçili bir cümle, paragraf veya tüm metin i
 | Mod | Ne Yapar? | Ne Zaman Seçilir? |
 | :--- | :--- | :--- |
 | **`sadelestir`** | Uzun yan cümleleri böler, ağır yardımcı fiilleri sade Türkçe fiillere indirger, sözcük sayısını azaltır. | Metin ağır, karmaşık veya akademik geliyorsa. |
-| **`dogallastir`** | Çeviri kokusunu, AI klişelerini ve mekanik geçişleri temizleyip akıcı konuşma ritmine yaklaştırır. | Metin "yapay zeka yazmış gibi" duruyorsa. |
+| **`dogallastir`** | Düz çeviri ifadelerini, AI klişelerini ve mekanik geçişleri temizleyip akıcı konuşma ritmine yaklaştırır. | Metin "yapay zeka yazmış gibi" duruyorsa. |
 | **`samimi`** | Sıcak, doğal `sen` diline geçirir; mesafeyi azaltır ama ciddiyeti bozmadan akıcı tutar. | Blog, mobil uygulama, sosyal medya, tüketici ürünleri. |
 | **`kurumsal`** | Duru ve saygılı `siz` diline geçirir; bürokrasi şişirmesi olmadan net ve profesyonel kılar. | B2B e-posta, teklif, müşteri yanıtı, rapor. |
 | **`vurucu`** | Gereksiz giriş ve sıfatları atar; doğrudan somut fayda ve kısa cümlelerle etkiyi yükseltir. | Başlıklar, alt başlıklar, landing hero ve buton üstü açıklamalar. |
