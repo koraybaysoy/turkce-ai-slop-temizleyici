@@ -477,7 +477,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # analyze
-    p_an = sub.add_parser("analyze", help="Türkçe metni AI slop, çeviri kokusu ve TDK kurallarına göre denetle.")
+    p_an = sub.add_parser("analyze", help="Türkçe metni AI slop, düz çeviri ve TDK kurallarına göre denetle.")
     p_an.add_argument("--text", help="Doğrudan analiz edilecek metin.")
     p_an.add_argument("--file", help="Analiz edilecek metin dosyası yolu.")
     p_an.add_argument("--context", default="genel", help="Bağlam: genel|ui|blog|pazarlama|kurumsal|sosyal|teknik.")
@@ -546,7 +546,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rev.add_argument("--text")
     p_rev.add_argument("--file")
     p_rev.add_argument("--author", default="agent")
-    p_rev.add_argument("--summary", default="Ajan artımlı revizyonu")
+    p_rev.add_argument("--summary", default="Adım adım düzeltme")
     p_rev.add_argument("--resolve-comments", default="", help="Çözülen yorum ID listesi (virgülle ayrılmış).")
     p_rev.add_argument("--note", default="", help="Kullanıcıya gösterilecek ajan notu.")
     p_rev.set_defaults(func=cmd_apply_revision)

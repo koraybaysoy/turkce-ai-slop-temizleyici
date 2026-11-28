@@ -1,8 +1,8 @@
 {
   "name": "turkce-ai-slop-temizleyici",
-  "displayName": "Türkçe AI Slop Temizleyici, SEO Keyword ve HITL Stüdyosu",
-  "version": "1.1.0",
-  "description": "Türkçe metinlerde, arayüzlerde (UI/UX), blog yazılarında ve teknik dokümanlarda AI slop ve çeviri kokusunu temizleyen, Türkçe SEO anahtar kelime araştırması/optimizasyonu ile %100 Keyword-Lock korumalı temizlik yapan ve seçili yorum + rephrase destekli HTML Human-in-the-Loop stüdyosu sunan modüler eklenti.",
+  "displayName": "Türkçe AI Slop Temizleyici, SEO Keyword ve HTML İnceleme",
+  "version": "1.2.0",
+  "description": "Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve TDK yazım hatalarını temizler; içerik için anahtar kelime araştırıp %100 Keyword-Lock korumasıyla temizlik yapar ve sade HTML sayfasında metin seçip yorumlayarak adım adım revizyon sunar.",
   "author": "koraybaysoy",
   "logo": "assets/icon.png",
   "repository": "https://github.com/koraybaysoy/turkce-ai-slop-temizleyici",

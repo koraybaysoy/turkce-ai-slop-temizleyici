@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "turkce-ai-slop-temizleyici",
-  "version": "1.1.0",
-  "description": "Türkçe metinler, UI/UX mikro-metinleri, blog yazıları ve teknik belgeler için TDK uyumlu AI slop temizleyici, Türkçe SEO anahtar kelime araştırıcı/optimizasyoncu, %100 Keyword-Lock korumalı slop temizleyici ve etkileşimli HTML HITL + rephrase stüdyosu.",
+  "version": "1.2.0",
+  "description": "Türkçe metinler, UI/UX mikro-metinleri, blog yazıları ve teknik belgeler için TDK uyumlu AI slop ve düz çeviri temizleyici, Türkçe SEO anahtar kelime aracı, %100 Keyword-Lock korumalı temizlik ve sade HTML inceleme + rephrase sayfası.",
   "author": {
     "name": "koraybaysoy",
     "email": "57588479+koraybaysoy@users.noreply.github.com"

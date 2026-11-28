@@ -1,4 +1,4 @@
-"""Türkçe AI Slop, Çeviri Kokusu ve TDK Yazım/Noktalama analiz motoru + güvenli mekanik temizleyici."""
+"""Türkçe AI Slop, Düz Çeviri ve TDK Yazım/Noktalama analiz motoru + güvenli mekanik temizleyici."""
 
 from __future__ import annotations
 
@@ -11,9 +11,11 @@ from .config import CONTEXT_PROFILES, normalize_context, normalize_tone
 from .models import AnalysisMetrics, AnalysisResult, Issue
 from .rules_tr import (
     AI_CLICHE_RULES,
+    DIRECTION_ORDER_RULES,
     ROBOTIC_TRANSITION_OPENERS,
     SEN_TONE_RE,
     SIZ_TONE_RE,
+    STRONG_AI_TRANSITION_RE,
     STRUCTURAL_REGEX_RULES,
     TDK_SPELLING_RULES,
     TRANSLATIONESE_RULES,
@@ -31,6 +33,34 @@ _MULTI_PUNCT_RE = re.compile(r"(!{2,}|\?{2,})")
 _BOLD_BULLET_LINE_RE = re.compile(r"^\s*[-*•]\s+\*\*[^*\n]{2,60}\*\*\s*[:\-]?")
 _EMOJI_HEADING_RE = re.compile(r"^\s*#{1,4}\s+[^\n]*[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 _TR_TITLE_SMALL_WORDS: frozenset[str] = frozenset({"ve", "ile", "ya", "da", "de", "mi", "mı", "mu", "mü", "veya", "ki"})
+_TR_PROPER_BRANDS: frozenset[str] = frozenset({
+    "claude", "code", "cursor", "codex", "github", "copilot", "antigravity",
+    "google", "openai", "anthropic", "python", "windows", "macos", "linux",
+    "wikipedia", "chrome", "firefox", "notion", "lex", "redline", "docker",
+    "mcp", "cli", "api", "tdk", "seo", "aso", "hitl", "html", "css", "json", "readme",
+})
+_TR_ASCII_WORDS: frozenset[str] = frozenset({
+    "tek", "her", "bir", "ve", "ile", "komut", "kullan", "projeden", "proje",
+    "dosya", "klasor", "metin", "ekran", "sayfa", "hemen", "yerel", "canli",
+    "fark", "yeni", "eski", "ana", "son", "ilk", "kisa", "uzun", "kolay", "sade",
+    "temiz", "ton", "dil", "kod", "kelime", "buton", "arama", "kurulum", "destek",
+    "icin", "olan", "gibi", "kadar", "sonra", "once", "daha", "en", "az", "tam",
+    "varsayilan", "otomatik", "manuel", "kilitli", "koruma", "uyumlu",
+})
+_TR_PARTICIPLE_RE = re.compile(r"\b[a-zçğıöşü]{4,}(?:yan|yen|an|en|dığı|diği|duğu|düğü|tığı|tiği|tuğu|tüğü)\b")
+# Parantez içinde İngilizce çeviri/terim çiftlemesi: (*burstiness*), (search intent), (Rule of Three)
+_EN_GLOSS_RE = re.compile(r"\(\s*\*?([A-Za-z][A-Za-z\-]{2,}(?:\s+[A-Za-z][A-Za-z\-]{1,}){0,3})\*?\s*\)")
+_EN_GLOSS_IGNORE: frozenset[str] = frozenset({
+    "api", "cli", "mcp", "csp", "tdk", "seo", "aso", "url", "ssl", "tls", "sql",
+    "json", "html", "css", "xml", "csv", "pdf", "png", "svg", "gif", "mp4",
+    "utf", "http", "https", "csrf", "xss", "ssrf", "mit", "gpl", "bsd", "cc0",
+    "pass", "fail", "diff", "ui", "ux", "b2b", "b2c", "saas", "llm", "hitl",
+    "windows", "macos", "linux", "powershell", "python", "github", "docker",
+    "enter", "esc", "tab", "ctrl", "alt", "shift", "get", "post", "put", "delete",
+    "sen", "siz", "oto", "blog", "genel", "teknik", "kurumsal", "sosyal", "pazarlama",
+    "turkce", "english", "rephrase", "audit", "detect", "edit", "lock", "verify",
+    "studio", "bubblemenu", "git-ignored", "long-tail", "stuffing",
+})
 
 
 def _excerpt(text: str, start: int, end: int, pad: int = 18) -> str:
@@ -88,12 +118,20 @@ def _check_title_case_lines(raw_text: str, masked_text: str, issues: list[Issue]
     for line in masked_text.splitlines(keepends=True):
         stripped = line.strip()
         line_len = len(line)
+        # Markdown tablo satırlarını (`| Sütun 1 | Sütun 2 |`) Title Case sayma
+        if stripped.startswith("|"):
+            offset += line_len
+            continue
         is_heading = stripped.startswith("#")
         clean_line = stripped.lstrip("# ").strip()
         words = _WORD_RE.findall(clean_line)
         if len(words) >= 4 and not clean_line.isupper():
             alpha_words = [w for w in words if any(ch.isalpha() for ch in w)]
-            check_words = [w for w in alpha_words if tr_lower(w) not in _TR_TITLE_SMALL_WORDS]
+            check_words = [
+                w for w in alpha_words
+                if tr_lower(w) not in _TR_TITLE_SMALL_WORDS
+                and tr_lower(w) not in _TR_PROPER_BRANDS
+            ]
             if len(check_words) >= 4 and all(w[0].isupper() and not w.isupper() for w in check_words):
                 # Only flag headings or short standalone UI/marketing lines
                 if is_heading or len(words) <= 10:
@@ -125,7 +163,7 @@ def analyze_text(
     tone: str = "oto",
     locked_terms: list[str] | None = None,
 ) -> AnalysisResult:
-    """Türkçe metni AI slop, çeviri kokusu, TDK yazım/noktalama, ritim ve bağlam kurallarına göre analiz eder."""
+    """Türkçe metni AI slop, düz çeviri, TDK yazım/noktalama, ritim ve bağlam kurallarına göre analiz eder."""
     raw = text or ""
     ctx = normalize_context(context)
     profile = CONTEXT_PROFILES[ctx]
@@ -231,7 +269,7 @@ def analyze_text(
                 rule_ref="docs/yazim-stilleri-ve-baglamlar.md",
             )
 
-    # 3. Türkçe AI Slop Klişeleri & Çeviri Kokusu Sözlüğü
+    # 3. Türkçe AI Slop Klişeleri & Düz Çeviri Sözlüğü
     cliche_count = 0
     translationese_count = 0
     for rule in AI_CLICHE_RULES + TRANSLATIONESE_RULES:
@@ -250,7 +288,7 @@ def analyze_text(
                 message=(
                     f"AI klişesi tespit edildi: '{raw[m.start():m.end()]}'."
                     if rule.category == "ai_cliche"
-                    else f"Çeviri kokusu / zayıf kalıp tespit edildi: '{raw[m.start():m.end()]}'."
+                    else f"Düz çeviri / zayıf kalıp tespit edildi: '{raw[m.start():m.end()]}'."
                 ),
                 suggestion=rule.suggestion,
                 issue_penalty=rule.penalty,
@@ -280,7 +318,7 @@ def analyze_text(
                 rule_ref=rrule.rule_ref,
             )
 
-    # 5. TDK Yazım ve 12. Baskı Sözlük Kontrolleri
+    # 5. TDK Yazım, 12. Baskı Sözlük ve İngilizce Yön Sırası Kontrolleri
     tdk_issue_count = 0
     for srule in TDK_SPELLING_RULES:
         if _is_locked(srule.wrong, locked_low):
@@ -305,6 +343,115 @@ def analyze_text(
                 auto_fixable=srule.auto_fixable,
                 replacement=rep,
             )
+
+    # 5b. İngilizce yön sırası düz çevirisi ('üst sağdaki' -> 'sağ üstteki')
+    dir_occupied: list[tuple[int, int]] = []
+    for drule in DIRECTION_ORDER_RULES:
+        if _is_locked(drule.wrong, locked_low):
+            continue
+        pat = re.compile(
+            rf"(?<![A-Za-zÇĞİÖŞÜçğıöşü0-9']){re.escape(drule.wrong)}(?![A-Za-zÇĞİÖŞÜçğıöşü0-9'])"
+        )
+        for m in pat.finditer(masked_low):
+            if any(not (m.end() <= s or m.start() >= e) for s, e in dir_occupied):
+                continue
+            dir_occupied.append((m.start(), m.end()))
+            translationese_count += 1
+            orig = raw[m.start():m.end()]
+            rep = preserve_turkish_case(orig, drule.correct)
+            add_issue(
+                severity=drule.severity,
+                category="translationese",
+                code="EN_DIRECTION_ORDER",
+                message=f"İngilizce yön sırası düz çevirisi: '{orig}' -> '{rep}'. {drule.reason}",
+                suggestion=f"'{rep}' olarak düzelt.",
+                issue_penalty=drule.penalty,
+                start=m.start(),
+                end=m.end(),
+                rule_ref="docs/ai-slop-arastirma-en-tr.md",
+                auto_fixable=True,
+                replacement=rep,
+            )
+
+    # 5c. Tekil güçlü AI geçiş açılışlarını tam karakter aralığıyla vurgula ('Öte yandan,', 'Bununla birlikte,' vb.)
+    for m in STRONG_AI_TRANSITION_RE.finditer(masked_low):
+        phrase_start = m.start(1)
+        phrase_end = m.end(1)
+        if _is_locked(masked_low[phrase_start:phrase_end], locked_low):
+            continue
+        orig_phrase = raw[phrase_start:phrase_end]
+        add_issue(
+            severity="warning",
+            category="rhythm",
+            code="AI_TRANSITION_OPENER",
+            message=f"Yapay zeka geçiş açılışı tespit edildi: '{orig_phrase}'.",
+            suggestion="Cümleyi bağlaçsız aç veya doğal Türkçe geçiş kullan ('ama', 'oysa', 'yine de', 'fakat').",
+            issue_penalty=5,
+            start=phrase_start,
+            end=phrase_end,
+            rule_ref="docs/yazim-stilleri-ve-baglamlar.md",
+        )
+
+    # 5d. Parantez içi gereksiz İngilizce karşılık yığılması: (*burstiness*), (search intent)
+    gloss_matches: list[tuple[int, int, str]] = []
+    for m in _EN_GLOSS_RE.finditer(masked):
+        # Markdown bağlantı hedeflerini (`[metin](...)`) ve maskelenmiş kod/URL dilimlerini atla
+        if m.start() > 0 and raw[m.start() - 1] == "]":
+            continue
+        if raw[m.start():m.end()] != m.group(0):
+            continue
+        term = m.group(1).strip()
+        term_low = term.lower()
+        # Tümü büyük kısaltmalar (API, TDK) veya tek kısa bilinen teknik kelimeler hariç
+        if term.isupper() or term_low in _EN_GLOSS_IGNORE:
+            continue
+        # Türkçe karakter veya yaygın Türkçe ASCII kelime içeren parantezleri (örn. '(Her Projeden Kullan)') atla
+        if re.search(r"[çğıöşüÇĞİÖŞÜ]", term):
+            continue
+        tokens = [t for t in re.split(r"[\s\-]+", term_low) if t]
+        if any(tok in _TR_ASCII_WORDS for tok in tokens):
+            continue
+        gloss_matches.append((m.start(), m.end(), term))
+    if len(gloss_matches) >= 3:
+        first_s, first_e, _ = gloss_matches[0]
+        examples = ", ".join(f"({g[2]})" for g in gloss_matches[:4])
+        add_issue(
+            severity="warning",
+            category="translationese",
+            code="ENGLISH_GLOSS_OVERUSE",
+            message=f"Metinde {len(gloss_matches)} kez parantez içinde İngilizce karşılık kullanılmış: {examples}.",
+            suggestion="Türkçe karşılığı zaten açıksa parantez içi İngilizce tekrarları sil; yalnızca zorunlu teknik terimleri bırak.",
+            issue_penalty=6,
+            start=first_s,
+            end=first_e,
+            rule_ref="docs/ai-slop-arastirma-en-tr.md",
+        )
+
+    # 5e. Aşırı uzun ve zincirleme sıfat-fiil cümlesi (LLM'lerin tek cümlede 35+ kelime yığması)
+    sent_cursor = 0
+    for seg in re.finditer(r"[^.!?\n]+[.!?]?", masked):
+        chunk = seg.group(0).strip()
+        if not chunk or chunk.startswith("#") or chunk.startswith("|"):
+            continue
+        c_words = _WORD_RE.findall(chunk)
+        wc = len(c_words)
+        participles = _TR_PARTICIPLE_RE.findall(tr_lower(chunk))
+        max_words = 34 if ctx in ("ui", "pazarlama", "sosyal", "teknik") else 42
+        if wc >= max_words and len(participles) >= 3:
+            add_issue(
+                severity="warning",
+                category="structure",
+                code="OVERLONG_SENTENCE_CHAIN",
+                message=f"Tek cümlede {wc} kelime ve zincirleme sıfat-fiil yapısı var ({len(participles)} ortaç).",
+                suggestion="Nefes kesen uzun cümleyi 2 veya 3 kısa, net Türkçe cümleye böl.",
+                issue_penalty=7,
+                start=seg.start(),
+                end=min(seg.end(), seg.start() + 90),
+                rule_ref="docs/ai-slop-arastirma-en-tr.md",
+            )
+            sent_cursor += 1
+            if sent_cursor >= 2:
+                break
 
     # 6. TDK Noktalama Kontrolleri
     punct_issue_count = 0

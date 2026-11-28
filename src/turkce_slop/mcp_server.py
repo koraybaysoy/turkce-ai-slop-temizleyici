@@ -25,7 +25,7 @@ def analyze_turkish_text(
     tone: str = "oto",
     locked_terms: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Türkçe metni AI slop klişeleri, çeviri kokusu, TDK yazım/noktalama, ritim ve hitap tutarlılığı açısından denetler."""
+    """Türkçe metni AI slop klişeleri, düz çeviri kalıpları, TDK yazım/noktalama, ritim ve hitap tutarlılığı açısından denetler."""
     return analyze_text(text, context=context, tone=tone, locked_terms=locked_terms).to_dict()
 
 
@@ -93,7 +93,7 @@ def apply_incremental_revision(
     session_id: str,
     block_id: str,
     new_text: str,
-    summary: str = "Artımlı revizyon",
+    summary: str = "Adım adım düzeltme",
     resolved_comment_ids: list[str] | None = None,
     agent_note: str = "",
     sessions_dir: str = str(DEFAULT_SESSIONS_DIR),
@@ -179,7 +179,7 @@ def research_turkish_keywords(
     limit: int = 20,
     live: bool = True,
 ) -> dict[str, Any]:
-    """Türkçe içerik için anahtar kelime araştırması yapar; Google TR Suggest, Wikipedia TR ve Türkçe arama niyeti kümeleriyle ana, ikincil ve uzun kuyruk liste önerir."""
+    """Türkçe içerik için anahtar kelime araştırması yapar; Google TR Suggest, Wikipedia TR ve Türkçe arama amacına göre gruplanmış ana, ikincil ve uzun kuyruk kelime listesi önerir."""
     return research_keywords(topic=topic, context=context, limit=limit, live=live)
 
 

@@ -157,7 +157,7 @@ REPHRASE_STYLES: Final[dict[str, dict[str, str]]] = {
     "dogallastir": {
         "label_tr": "Doğallaştır",
         "label_en": "Naturalize",
-        "desc_tr": "Çeviri kokusunu, AI klişelerini ve mekanik geçişleri atıp akıcı Türkçe ritim kurar.",
+        "desc_tr": "Düz çeviri ifadelerini, AI klişelerini ve mekanik geçişleri atıp akıcı Türkçe ritim kurar.",
     },
     "samimi": {
         "label_tr": "Samimi (Sen)",

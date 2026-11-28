@@ -1,13 +1,13 @@
 ---
 name: hitl-html-inceleme
 description: >
-  Türkçe tekli veya çoklu metinleri etkileşimli yerel HTML Stüdyosunda açıp kullanıcının metin
-  seçerek satır içi yorum ve rephrase talebi bırakmasıyla artımlı (incremental) human-in-the-loop
-  revizyon yürütür. Kullanıcı geri bildirimli düzeltme, çoklu metin incelemesi, diff karşılaştırması
+  Türkçe tekli veya çoklu metinleri etkileşimli yerel HTML sayfasında açıp kullanıcının metin
+  seçerek satır içi yorum ve rephrase talebi bırakmasıyla adım adım (v1 -> v2 -> v3)
+  düzeltme yürütür. Kullanıcı geri bildirimli düzeltme, çoklu metin incelemesi, diff karşılaştırması
   veya seçili cümle rephrase akışı istediğinde kullan.
 ---
 
-# Human-in-the-Loop (HITL) HTML İnceleme ve Artımlı Revizyon Akışı
+# Human-in-the-Loop (HITL) HTML İnceleme ve Adım Adım Düzeltme Akışı
 
 Bu skill, tek seferde metni baştan yazıp dayatmak yerine **insanı döngüde tutarak (`v1 -> v2 -> v3`)** seçili metin parçaları üzerinde yorum ve rephrase ile ilerlemeni sağlar.
 
@@ -18,7 +18,7 @@ Bu skill, tek seferde metni baştan yazıp dayatmak yerine **insanı döngüde t
 
 ---
 
-## 5 Adımlı Artımlı (Incremental) Çalışma Protokolü
+## 5 Adımlı Tur Tur Düzeltme Protokolü
 
 ### Adım 1: İnceleme Oturumunu ve HTML Stüdyosunu Başlat
 Kullanıcının verdiği tek veya çoklu metinleri bağlam ve kilitli terimleriyle oturuma kaydet:
@@ -41,7 +41,7 @@ Kullanıcı HTML Stüdyosunda istediği metin parçalarını seçip yorumların�
   .\.venv\Scripts\python.exe -m turkce_slop.cli read-feedback <session_id>
   ```
 
-### Adım 3: Cerrahi Artımlı Düzeltme ve Rephrase Üretimi
+### Adım 3: Nokta Atışı Düzeltme ve Rephrase Üretimi
 Her açık yorumu (`open_comments`) işlem tipine (`action`) göre uygula:
 - **`duzelt` / `kisalt` / `genislet` / `ton_degistir` / `ozel`:** Yalnızca ilgili parçayı ve onunla bağlantılı akışı düzelt; kullanıcının dokunmadığı güçlü cümleleri koru.
 - **`koru`:** O parçaya kesinlikle dokunma.

@@ -8,7 +8,7 @@ from typing import Any
 
 @dataclass
 class Issue:
-    """Metinde tespit edilen tekil AI slop, çeviri kokusu, TDK veya noktalama bulgusu."""
+    """Metinde tespit edilen tekil AI slop, düz çeviri, TDK veya noktalama bulgusu."""
 
     id: str
     severity: str  # error | warning | info
@@ -221,7 +221,7 @@ class RephraseCandidate:
 
 @dataclass
 class ReviewSession:
-    """Çoklu metin, satır içi yorum ve artımlı revizyon tutan HITL oturumu."""
+    """Çoklu metin, satır içi yorum ve adım adım düzeltme tutan HITL oturumu."""
 
     session_id: str
     title: str

@@ -1,4 +1,4 @@
-# Hızlı Başvuru: Türkçe AI Slop ve Çeviri Kokusu Kataloğu
+# Hızlı Başvuru: Türkçe AI Slop ve Düz Çeviri Kataloğu
 
 Ayrıntılı EN + TR araştırma için: `docs/ai-slop-arastirma-en-tr.md`.
 
@@ -11,7 +11,7 @@ Ayrıntılı EN + TR araştırma için: `docs/ai-slop-arastirma-en-tr.md`.
 - `keşfetmeye hazır mısın(ız)`, `günümüzün hızla değişen`, `hızla gelişen dijital dünyada`
 - `ayrıca belirtmek gerekir ki`, `unutulmamalıdır ki`, `göz ardı edilmemelidir`, `önem arz etmektedir`, `büyük bir öneme sahiptir`, `kritik/hayati bir rol oynuyor`
 
-## Çeviri Kokusu (*Translationese*) ve Düzeltmeleri
+## Düz Çeviri Kalıpları ve Doğal Karşılıkları
 - `günün sonunda` -> `sonuçta` veya tamamen sil
 - `anlam ifade ediyor` -> `mantıklı / işe yarıyor`
 - `sadece X değil, aynı zamanda Y` -> Doğrudan `Y` gerçeğini yaz
@@ -21,10 +21,22 @@ Ayrıntılı EN + TR araştırma için: `docs/ai-slop-arastirma-en-tr.md`.
 - `deneyim sunuyor / olanak tanıyor` -> doğrudan eylem fiili
 - `tarafından gerçekleştirilmiştir / tasarlanmıştır / sunulmaktadır` -> etken çatı (`hazırladık`, `çalışır`)
 - `geri iade` -> `iade`, `yaklaşık ... civarında` -> ikisinden biri
+- **Yazılım / Ürün / SEO Düz Çevirileri:**
+  - `çeviri kokusu` -> `düz çeviri`
+  - `üst sağdaki / alt solda` -> `sağ üstteki / sol altta`
+  - `doğal destek` -> `hazır / yerleşik destek`
+  - `arama niyeti kümeleri` -> `arama amacına göre gruplanmış kelimeler`
+  - `artımlı revizyon` -> `adım adım düzeltme`
+  - `yüzer menü` -> `metnin üstünde açılan küçük menü`
+  - `keşif yolu` -> `dosya yolu`
+  - `alarmı üretir` -> `uyarır`
+  - `sorunsuz entegrasyon` -> `ek ayar gerekmeden bağlanır`
 
 ## Yapısal ve Ritim Tuzakları
 - Üçlü soyut sıfat zinciri (*"hızlı, güvenilir ve yenilikçi"*) -> tek somut ölçüt ver.
-- Mekanik geçiş tekrarı (`Ayrıca,`, `Bununla birlikte,`, `Öte yandan,`, `Ek olarak,`, `Dahası,`, `Sonuç olarak,`).
-- Monoton cümle boyları (düşük burstiness) -> kısa (4-8 kelime) ve açıklamalı (14-22 kelime) cümleleri karıştır.
+- Mekanik geçiş açılışları (`Öte yandan,`, `Bununla birlikte,`, `Bunun yanı sıra,`, `Sonuç olarak,`, `Özetlemek gerekirse,`) -> tek kullanımda bile sadeleştir veya bağlaçsız aç.
+- Dev sıfat-fiil zinciri (35+ kelimelik tek cümlede 3+ `-en/-an` ortacı) -> 2-3 kısa ve net cümleye böl.
+- Parantez içi İngilizce karşılık yığılması (3+ kez `(*burstiness*)`, `(*search intent*)`) -> yalnızca zorunlu teknik terimleri bırak.
+- Tekdüze cümle boyları -> kısa (4-8 kelime) ve açıklamalı (14-22 kelime) cümleleri karıştır.
 - Zorunlu özet kapanışı (*"Sonuç olarak..."*) ve sahte-derin aforizma bitişleri -> son somut fikirle bitir.
 - Kalın-ilk madde şablonu yığını (`- **Başlık:** ...`) ve başlıklarda dekoratif emoji.

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "koraybaysoy-turkce-ai-slop-temizleyici",
-  "version": "1.1.0",
-  "description": "Türkçe AI slop temizleyici, Türkçe SEO anahtar kelime araştırıcı/optimizasyoncu, %100 Keyword-Lock korumalı doğal yazım ve etkileşimli HTML HITL + rephrase stüdyosu (4 modüler skill + MCP).",
+  "version": "1.2.0",
+  "description": "Türkçe AI slop ve düz çeviri temizleyici, Türkçe SEO anahtar kelime aracı, %100 Keyword-Lock korumalı doğal yazım ve sade HTML inceleme + rephrase sayfası (4 seçmeli skill + MCP).",
   "owner": {
     "name": "koraybaysoy",
     "email": "57588479+koraybaysoy@users.noreply.github.com"
@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "turkce-ai-slop-temizleyici",
-      "description": "Tam paket: Türkçe AI slop ve TDK temizleyici, içerik için SEO anahtar kelime araştırma/optimizasyon, keyword bozmadan slop temizleme (%100 Keyword-Lock) ve seçili yorum + rephrase destekli HTML HITL stüdyosu.",
-      "version": "1.1.0",
+      "description": "Tam paket: Türkçe AI slop, düz çeviri ve TDK temizleyici; içerik için SEO anahtar kelime araştırması/optimizasyonu, keyword bozmadan slop temizleme (%100 Keyword-Lock) ve sade HTML inceleme + rephrase sayfası.",
+      "version": "1.2.0",
       "author": {
         "name": "koraybaysoy",
         "email": "57588479+koraybaysoy@users.noreply.github.com"

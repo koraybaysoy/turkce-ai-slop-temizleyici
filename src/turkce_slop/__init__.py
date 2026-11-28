@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 from .analyzer import analyze_text, compute_word_diff, quick_clean_text
 from .keywords import optimize_keywords, research_keywords, verify_keyword_preservation

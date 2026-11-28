@@ -1,4 +1,4 @@
-"""Türkçe AI slop, çeviri kokusu, TDK yazım/noktalama ve güvenli temizleyici testleri."""
+"""Türkçe AI slop, düz çeviri, TDK yazım/noktalama ve güvenli temizleyici testleri."""
 
 from __future__ import annotations
 
@@ -123,3 +123,51 @@ def test_word_diff_captures_deletions_and_insertions() -> None:
     ops = {chunk["op"] for chunk in diff}
     assert "delete" in ops
     assert "insert" in ops
+
+
+def test_dogfooded_translationese_direction_order_gloss_and_overlong_chain() -> None:
+    # 1. İngilizce yön sırası otomatik düzeltme + teknik düz çeviriler + tekil AI geçiş açılışı
+    draft = (
+        "Üst sağdaki yüzer menü ile arama niyeti kümeleri için doğal destek sunar, çeviri kokusu bırakmaz ve alarmı üretir. "
+        "Öte yandan, artımlı revizyon sayesinde organik görünürlüğü artırır."
+    )
+    res = analyze_text(draft, context="teknik")
+    codes = {i.code for i in res.issues}
+    assert "EN_DIRECTION_ORDER" in codes
+    assert "TRANSLATIONESE" in codes
+    assert "AI_TRANSITION_OPENER" in codes
+    assert any("çeviri kokusu" in i.message.lower() for i in res.issues)
+
+    cleaned = quick_clean_text(draft, context="teknik")["cleaned_text"]
+    assert cleaned.startswith("Sağ üstteki ")
+
+    # 2. Parantez içi gereksiz İngilizce karşılık yığılması (gerçek prose yakalanmalı)
+    glossy = (
+        "Metindeki çeviri dili (*translationese*), tekdüze ritim (*burstiness*) ve "
+        "arama amacı (*search intent*) sorunları üçlü kuralı (*Rule of Three*) ile birleşiyor."
+    )
+    g_res = analyze_text(glossy, context="blog")
+    assert any(i.code == "ENGLISH_GLOSS_OVERUSE" for i in g_res.issues)
+
+    # 2b. Inline kod (`analyze`), Markdown bağlantıları ve Türkçe parantezler yanlış alarm üretmemeli
+    tech_md = (
+        "### Antigravity, Cursor, Codex ve GitHub Copilot\n"
+        "| Araç | Dosya Yolu | Durum |\n"
+        "| :--- | :--- | :--- |\n"
+        "Kurulum için [kılavuz](https://example.com/guide), [örnek](https://example.com/demo) ve "
+        "[API](https://example.com/api) sayfalarına bak; (`analyze`), (`clean`), (`studio`), "
+        "(Tek Komut Marketplace) ve (Her Projeden Kullan) sorunsuz çalışır."
+    )
+    tm_res = analyze_text(tech_md, context="teknik")
+    assert not any(i.code == "ENGLISH_GLOSS_OVERUSE" for i in tm_res.issues)
+    assert not any(i.code == "TR_TITLE_CASE" for i in tm_res.issues)
+
+    # 3. 35+ kelimelik dev zincirleme sıfat-fiil hero cümlesi
+    overlong = (
+        "Türkçe metinlerdeki yapay zeka kalıplarını, düz çeviri ifadelerini ve yazım hatalarını "
+        "hızlıca tespit edip temizleyen, içerik için detaylı anahtar kelime araştırması yapan, "
+        "kilitlenen terimleri koruyarak akıcı metin sunan ve sade bir tarayıcı sayfasında "
+        "adım adım düzenleme sağlayan yeni nesil eklenti aracı."
+    )
+    o_res = analyze_text(overlong, context="pazarlama")
+    assert any(i.code == "OVERLONG_SENTENCE_CHAIN" for i in o_res.issues)

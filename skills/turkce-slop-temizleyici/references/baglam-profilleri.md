@@ -15,7 +15,7 @@ Ayrıntılı kılavuz: `docs/yazim-stilleri-ve-baglamlar.md`.
 
 ## Rephrase (Yeniden İfade) Stilleri
 - `sadelestir`: Uzun yan cümleleri böler, yalın fiillere indirger.
-- `dogallastir`: Çeviri kokusu ve klişeleri atıp akıcı konuşma ritmine yaklaştırır.
+- `dogallastir`: Düz çeviri ifadelerini ve klişeleri atıp akıcı konuşma ritmine yaklaştırır.
 - `samimi`: Sıcak, doğrudan `sen` dili.
 - `kurumsal`: Bürokrasi şişirmesi olmayan duru `siz` dili.
 - `vurucu`: Kısa, doğrudan, somut fayda odaklı.

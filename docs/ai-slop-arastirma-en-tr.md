@@ -54,19 +54,22 @@ Büyük dil modellerinin eğitim verisinin ağırlığı İngilizce olduğu içi
 | `benzersiz / eşsiz / kusursuz bir deneyim` | *a unique / seamless experience* | Ne yaptığını ve sonucunu yaz |
 | `günümüzün hızla değişen dijital dünyasında` | *in today's fast-paced digital world* | Sil, ilk cümlede meseleye gir |
 
-### 3.2. Türkçenin Yapısını Bozan 7 Sözdizimi Alışkanlığı
+### 3.2. Türkçenin Yapısını Bozan 10 Düz Çeviri ve Sözdizimi Alışkanlığı
 1. **Gereksiz Zamir Yığılması (Pro-Drop İhlali):** Türkçe fiiller kişiyi zaten bildirir. *"Sen hesabını açarsın. Sen dosyalarını yüklersin."* yerine *"Hesabını aç, dosyalarını yükle."*
-2. **Aşırı Edilgen Çatı (Passive Voice):** *"Sistem tarafından analiz edilmektedir"*, *"kullanıcılar için tasarlanmıştır"* gibi cansız yapılar yerine etken fiil: *"Araç metni tarar"*, *"Ekipler için hazırladık."*
-3. **Yardımcı Fiil Tembelliği (`gerçekleştirmek`, `sağlamak`, `oluşturmak`, `sunmak`):**
+2. **Aşırı Edilgen Çatı:** *"Sistem tarafından analiz edilmektedir"*, *"kullanıcılar için tasarlanmıştır"* gibi cansız yapılar yerine etken fiil: *"Araç metni tarar"*, *"Ekipler için hazırladık."*
+3. **Gereksiz Yardımcı Fiiller (`gerçekleştirmek`, `sağlamak`, `oluşturmak`, `sunmak`):**
    - `analiz gerçekleştirmek` -> **analiz etmek / incelemek**
    - `ziyaret gerçekleştirmek` -> **ziyaret etmek**
    - `katkı sağlamak` -> **katkıda bulunmak / katmak**
-   - `olanak tanımak / imkân sağlamak` -> **sağlar** yerine doğrudan eylem fiili (`kaydeder`, `böler`, `hesaplar`)
+   - `olanak tanımak / imkân sağlamak` -> doğrudan eylem fiili (`kaydeder`, `böler`, `hesaplar`)
    - `deneyim sunmak` -> somut fayda fiili
-4. **Mekanik Paragraf Başı Geçişleri:** Her paragrafın `Ayrıca,`, `Bununla birlikte,`, `Bunun yanı sıra,`, `Öte yandan,`, `Ek olarak,`, `Dahası,`, `Bu bağlamda,` ile açılması.
+4. **Mekanik Paragraf Başı Geçişleri:** Cümle ve paragrafları `Ayrıca,`, `Bununla birlikte,`, `Bunun yanı sıra,`, `Öte yandan,`, `Ek olarak,`, `Dahası,`, `Bu bağlamda,` ile açma.
 5. **Üçlü Soyut Sıfat Zincirleri:** *"hızlı, güvenilir ve yenilikçi"*, *"verimli, etkili ve sürdürülebilir"*. Somut tek bir ölçü, üç boş sıfattan güçlüdür.
-6. **Anlatım Bozukluğu Yaratan Çifte İfadeler:** `geri iade` (`iade`), `yaklaşık ... civarında` (ikisi birlikte kullanılmaz), `birebir aynı` (`aynı`), `mevcut durum` (gereksiz `mevcut`).
+6. **Anlatım Bozukluğu Yaratan Çifte İfadeler:** `geri iade` (`iade`), `yaklaşık ... civarında` (ikisi birlikte kullanılmaz), `birebir aynı` (`aynı`).
 7. **Uzun Tire (`—`) ve İngilizce Title Case:** Türkçe düz metinde ara cümle için uzun tire ve başlıklarda *Her Kelimeyi Büyük Başlatma* refleksi.
+8. **İngilizce Yön ve Terim Düz Çevirileri:** `üst sağdaki` -> `sağ üstteki` (`top-right`), `doğal destek` -> `hazır / yerleşik destek` (`native support`), `arama niyeti kümeleri` -> `arama amacına göre gruplanmış kelimeler`, `artımlı revizyon` -> `adım adım düzeltme` (`incremental revision`), `yüzer menü` -> `metnin üstünde açılan küçük menü` (`floating menu`), `keşif yolu` -> `dosya yolu` (`discovery path`), `alarmı üretir` -> `uyarır` (`raises an alert`), `sorunsuz entegrasyon` -> `ek ayar gerekmeden bağlanır`.
+9. **Parantez İçi İngilizce Çiftleme Yığılması:** Türkçe karşılığı zaten açıkken 3+ kez arka arkaya `(*burstiness*)`, `(*translationese*)`, `(*search intent*)` gibi parantez içi İngilizce karşılık dizmek yapay zeka çeviri izidir.
+10. **Dev Sıfat-Fiil Zinciri (35+ Kelimelik Tek Cümle):** *"...temizleyen; ...sunan; ...yürüten ... eklentisi"* gibi tek nefeste üç dört ortacı üst üste yığmak yerine 2-3 kısa ve net cümle kur.
 
 ---
 

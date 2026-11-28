@@ -2,9 +2,9 @@
 name: turkce-keyword-guvenli-slop
 description: >
   Keyword temizlemeden ve bozmadan Türkçe AI slop temizleyici (%100 Keyword-Lock). SEO, ASO veya
-  marka anahtar kelimelerini tek harf kaybetmeden korurken metindeki yapay zeka klişelerini, çeviri
-  kokusunu, uzun tireleri ve TDK yazım/noktalama hatalarını temizler; sıfırdan anahtar kelime odaklı
-  doğal Türkçe metin yazar. Tek başına kurulabilir modüler skill.
+  marka anahtar kelimelerini tek harf kaybetmeden korurken metindeki yapay zeka klişelerini, düz
+  çeviri ifadelerini, uzun tireleri ve TDK yazım/noktalama hatalarını temizler; sıfırdan anahtar
+  kelime odaklı doğal Türkçe metin yazar. Tek başına kurulabilir modüler skill.
 ---
 
 # Keyword Temizlemeden Türkçe AI Slop Temizleyici (%100 Keyword-Lock)
@@ -26,7 +26,7 @@ Referanslar:
    - Sondan eklemeli Türkçe ekleri (`-i, -e, -de, -den, -nin`) ve ünsüz yumuşaması doğal kabul edilir; kök öbeği korunur.
 2. **Çakışma Kuralı (Kilit Her Zaman Kazanır):**
    - Kilitli bir SEO terimi, yasaklı bir AI klişesiyle kısmen örtüşse bile kilitli terimi silme; çevresindeki dolgu sıfatları, uzun tireyi (`—`) ve çeviri sözdizimini temizle.
-3. **Sıfır AI Slop, Sıfır Çeviri Kokusu, TDK Uyumu:**
+3. **Sıfır AI Slop, Sıfır Düz Çeviri, TDK Uyumu:**
    - `benzersiz bir deneyim`, `günümüzün hızla değişen`, `bir üst seviyeye taşı`, `sadece X değil, aynı zamanda Y`, `günün sonunda`, `analiz gerçekleştirmek`, cümle içi uzun tire (`—`), `herşey/yada/değilmi`, `, ve` ve `sen/siz` hitap karışımını tamamen çıkar.
 4. **Doğal Yerleştirme (Stuffing Yok):**
    - Kilitli kelimeyi cümle sonuna yapıştırma; fiilin doğrudan öznesi veya nesnesi yap.
@@ -45,7 +45,7 @@ Referanslar:
    ```
    *(MCP bağlıysa `optimize_turkish_keywords` çağır.)*
 3. **Temizle veya Sıfırdan Yaz (`REWRITE`):**
-   - Tüm AI klişelerini, çeviri kokusunu, gereksiz zamirleri, edilgen yüklemleri ve TDK hatalarını temizle.
+   - Tüm AI klişelerini, düz çeviri ifadelerini, gereksiz zamirleri, edilgen yüklemleri ve TDK hatalarını temizle.
    - Kilitli her anahtar kelimeyi somut, doğal bir Türkçe cümlenin içine doğal ekleriyle yerleştir.
 4. **Korumayı Doğrula (`VERIFY`):**
    ```powershell

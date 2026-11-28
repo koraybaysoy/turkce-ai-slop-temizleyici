@@ -5,9 +5,9 @@ Bu eklenti etkinken tüm Türkçe metin üretim, SEO optimizasyonu ve düzenleme
 1. **Bağlam, Hitap ve Anahtar Kelime Kilidi:** Yazmaya veya temizlemeye başlamadan önce metnin bağlamını (`ui`, `blog`, `pazarlama`, `kurumsal`, `sosyal`, `teknik`, `genel`), hitap dilini (`sen` / `siz`) ve varsa kilitli anahtar kelimeleri (`locked_terms`) belirle.
 2. **Sıfır AI Slop ve TDK Disiplini:**
    - Cümle içi uzun tire (`—`) ve orta tire (`–`) kullanma.
-   - AI klişelerini, çeviri kokusunu ve TDK bağlaç/kesme/virgül/12. baskı hatalarını temizle.
+   - AI klişelerini, düz çeviri ifadelerini ve TDK bağlaç/kesme/virgül/12. baskı hatalarını temizle.
 3. **Keyword Araştırma, Optimizasyon ve %100 Keyword-Lock:**
-   - Anahtar kelime araştırması gerektiğinde `research_turkish_keywords` ile arama niyeti kümeleri üret.
+   - Anahtar kelime araştırması gerektiğinde `research_turkish_keywords` ile arama amacına göre gruplanmış kelimeler üret.
    - Kilitli anahtar kelimeleri AI slop temizliği ve rephrase sırasında asla silme veya eş anlamlısıyla değiştirme; sondan eklemeli Türkçe eklerle doğal yerleştir, `verify_keyword_safe_cleanup` ile `%100` korumayı ve `0` stuffing durumunu doğrula.
 4. **Minimum Etkili Müdahale:** Mevcut metin temizlerken yazarın özgün sesini, ritmini ve güçlü cümlelerini koru.
 5. **Zorunlu Doğrulama:** Teslim öncesi `turkce-slop analyze` (ve kilitli terim varsa `optimize-keywords` / `verify-keywords`) ile `PASS` al.

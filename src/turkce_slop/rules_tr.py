@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class PhraseRule:
-    """Sabit söz öbeği tabanlı AI slop veya çeviri kokusu kuralı."""
+    """Sabit söz öbeği tabanlı AI slop veya düz çeviri kuralı."""
 
     phrase: str
     category: str  # ai_cliche | translationese
@@ -124,7 +124,7 @@ AI_CLICHE_RULES: tuple[PhraseRule, ...] = (
 
 
 # ==============================================================================
-# 2. ÇEVİRİ KOKUSU (TRANSLATIONESE) & YARDIMCI FİİL TEMBELLİĞİ
+# 2. DÜZ ÇEVİRİ (TRANSLATIONESE) & YARDIMCI FİİL TEMBELLİĞİ
 # ==============================================================================
 
 TRANSLATIONESE_RULES: tuple[PhraseRule, ...] = (
@@ -151,6 +151,51 @@ TRANSLATIONESE_RULES: tuple[PhraseRule, ...] = (
     PhraseRule("uzmanlar hemfikir", "translationese", "error", 10, "Belirsiz atıf (weasel words); kaynağı adıyla ver veya sil.", "docs/ai-slop-arastirma-en-tr.md"),
     PhraseRule("araştırmalar gösteriyor ki", "translationese", "warning", 8, "Kaynak adı olmadan genel atıf yapma; hangi araştırma olduğunu belirt.", "docs/ai-slop-arastirma-en-tr.md"),
     PhraseRule("birçok uzman", "translationese", "warning", 7, "Belirsiz atıf; gerçek isim/kurum ver veya doğrudan iddiayı savun.", "docs/ai-slop-arastirma-en-tr.md"),
+    # Yazılım, ürün ve içerik düz çevirileri (dogfooding ile eklenen gerçek LLM izleri)
+    PhraseRule("çeviri kokusu", "translationese", "warning", 6, "'Translationese' için yapay tamlama; 'düz çeviri' veya 'çeviri dili' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("çeviri kokulu", "translationese", "warning", 6, "Yapay sıfat; 'düz çeviri gibi duran' veya 'çeviri kokan' yerine 'düz çeviri' kullan.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("doğal destek", "translationese", "warning", 7, "'Native support' düz çevirisi; 'hazır', 'doğrudan çalışır' veya 'yerleşik destek' kullan.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("arama niyeti küme", "translationese", "warning", 8, "'Search intent clusters' düz çevirisi; 'arama amacına göre gruplanmış kelimeler' veya 'soru ve karşılaştırma kalıpları' yaz.", "docs/turkce-seo-keyword-rehberi.md"),
+    PhraseRule("artımlı revizyon", "translationese", "warning", 7, "'Incremental revision' düz çevirisi; 'adım adım düzeltme' veya 'tur tur revize etme' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("artımlı olarak", "translationese", "warning", 6, "'Incrementally' düz çevirisi; 'adım adım' veya 'parça parça' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("yüzer menü", "translationese", "warning", 6, "'Floating menu' düz çevirisi; 'metnin üstünde açılan küçük menü' veya 'açılır menü' yaz.", "docs/yazim-stilleri-ve-baglamlar.md"),
+    PhraseRule("yüzer bubble", "translationese", "warning", 6, "'Floating BubbleMenu' düz çevirisi; 'seçimin üstünde açılan küçük menü' yaz.", "docs/yazim-stilleri-ve-baglamlar.md"),
+    PhraseRule("yüzer çubuk", "translationese", "warning", 6, "'Floating bar' düz çevirisi; 'açılır araç çubuğu' yaz.", "docs/yazim-stilleri-ve-baglamlar.md"),
+    PhraseRule("keşif yolu", "translationese", "warning", 6, "'Discovery path' düz çevirisi; 'dosya yolu' veya 'kurulum yolu' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("kanıtlı dil desen", "translationese", "warning", 7, "'Evidence-backed language patterns' düz çevirisi; 'somut yazım kuralları' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("alarmı üret", "translationese", "warning", 6, "'Raises an alert' düz çevirisi; 'uyarır' veya 'uyarı verir' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("organik görünürlü", "translationese", "warning", 6, "'Organic visibility' düz çevirisi; 'arama sıralaması' veya 'aramalarda görünürlük' yaz.", "docs/turkce-seo-keyword-rehberi.md"),
+    PhraseRule("sorunsuz entegrasyon", "translationese", "warning", 7, "'Seamless integration' düz çevirisi; 'ek ayar gerekmeden bağlanır' yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("kesintisiz entegrasyon", "translationese", "warning", 7, "'Seamless integration' düz çevirisi; nasıl bağlandığını somut söyle.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("kullanıcı deneyimini artır", "translationese", "warning", 7, "'Improve user experience' soyut kalıbı; neyin hızlandığını veya kolaylaştığını yaz.", "docs/yazim-stilleri-ve-baglamlar.md"),
+    PhraseRule("kullanıcı deneyimini geliştir", "translationese", "warning", 7, "Soyut UX klişesi; somut ekran veya süre kazanımını yaz.", "docs/yazim-stilleri-ve-baglamlar.md"),
+    PhraseRule("verimliliği artır", "translationese", "warning", 6, "'Boost efficiency' soyut klişesi; somut zaman veya adım tasarrufunu yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("üretkenliği artır", "translationese", "warning", 6, "'Boost productivity' soyut klişesi; hangi işin ne kadar kısaldığını yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("zaman ve emek tasarrufu", "translationese", "warning", 7, "'Save time and effort' klişesi; gerçek süreyi sayıyla ver.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("kapsamlı bir çözüm", "ai_cliche", "warning", 7, "'Comprehensive solution' şişirmesi; neleri yaptığını doğrudan sırala.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("uçtan uca çözüm", "ai_cliche", "warning", 7, "'End-to-end solution' klişesi; baştan sona adımları somut yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+    PhraseRule("güçlü özellikler", "ai_cliche", "warning", 6, "'Powerful features' boş övgüsü; doğrudan özellikleri yaz.", "docs/ai-slop-arastirma-en-tr.md"),
+)
+
+# İngilizce yön sırasından sızan (top-right -> üst sağ) kesin otomatik düzeltmeler
+DIRECTION_ORDER_RULES: tuple[SpellingRule, ...] = (
+    SpellingRule("üst sağdaki", "sağ üstteki", "warning", 6, "Türkçede yön önce gelir ('top-right' -> 'sağ üstteki').", auto_fixable=True),
+    SpellingRule("üst sağda", "sağ üstte", "warning", 6, "Türkçede yön önce gelir ('top-right' -> 'sağ üstte').", auto_fixable=True),
+    SpellingRule("üst sağ", "sağ üst", "warning", 6, "Türkçede yön önce gelir ('top-right' -> 'sağ üst').", auto_fixable=True),
+    SpellingRule("üst soldaki", "sol üstteki", "warning", 6, "Türkçede yön önce gelir ('top-left' -> 'sol üstteki').", auto_fixable=True),
+    SpellingRule("üst solda", "sol üstte", "warning", 6, "Türkçede yön önce gelir ('top-left' -> 'sol üstte').", auto_fixable=True),
+    SpellingRule("üst sol", "sol üst", "warning", 6, "Türkçede yön önce gelir ('top-left' -> 'sol üst').", auto_fixable=True),
+    SpellingRule("alt sağdaki", "sağ alttaki", "warning", 6, "Türkçede yön önce gelir ('bottom-right' -> 'sağ alttaki').", auto_fixable=True),
+    SpellingRule("alt sağda", "sağ altta", "warning", 6, "Türkçede yön önce gelir ('bottom-right' -> 'sağ altta').", auto_fixable=True),
+    SpellingRule("alt sağ", "sağ alt", "warning", 6, "Türkçede yön önce gelir ('bottom-right' -> 'sağ alt').", auto_fixable=True),
+    SpellingRule("alt soldaki", "sol alttaki", "warning", 6, "Türkçede yön önce gelir ('bottom-left' -> 'sol alttaki').", auto_fixable=True),
+    SpellingRule("alt solda", "sol altta", "warning", 6, "Türkçede yön önce gelir ('bottom-left' -> 'sol altta').", auto_fixable=True),
+    SpellingRule("alt sol", "sol alt", "warning", 6, "Türkçede yön önce gelir ('bottom-left' -> 'sol alt').", auto_fixable=True),
+)
+
+# Tek kullanımda bile satır içi vurgulanacak yüksek sinyalli AI geçiş açılışları
+STRONG_AI_TRANSITION_RE = re.compile(
+    r"(?:^|(?<=[.!?])\s+|\n)\s*(öte\s+yandan|bununla\s+birlikte|bunun\s+yanı\s+sıra|sonuç\s+olarak|özetlemek\s+gerekirse|bu\s+bağlamda|nihayetinde)\b\s*,?"
 )
 
 
@@ -220,7 +265,7 @@ STRUCTURAL_REGEX_RULES: tuple[RegexRule, ...] = (
         category="translationese",
         severity="warning",
         penalty=7,
-        message="'... tarafından [edilgen fiil]' çeviri kokusu.",
+        message="'... tarafından [edilgen fiil]' düz çeviri kalıbı.",
         suggestion="Özneyi başa alıp etken cümle kur ('Sistem tarafından silindi' -> 'Sistem sildi').",
         pattern=re.compile(r"\btarafından\s+[a-zçğıöşü]{3,}(?:ıldı|ildi|uldu|üldü|ılmıştır|ilmiştir|ulmuştur|ülmüştür|ılmaktadır|ilmektedir|ılan|ilen|ulan|ülen)\b"),
         rule_ref="docs/ai-slop-arastirma-en-tr.md",

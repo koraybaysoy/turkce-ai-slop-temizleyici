@@ -216,7 +216,7 @@ def research_keywords(
     limit: int = 20,
     live: bool = True,
 ) -> dict[str, Any]:
-    """Verilen konu için Türkçe anahtar kelime havuzu, arama niyeti kümeleri ve kilitli liste önerisi üretir.
+    """Verilen konu için Türkçe anahtar kelime havuzu, arama amacına göre gruplanmış öneriler ve kilitli liste üretir.
 
     live=True olduğunda izinli Google TR Suggest ve Wikipedia TR OpenSearch API'sini dener;
     ağ kapalıysa veya live=False ise yerel Türkçe niyet ve uzun kuyruk genişletmesine düşer.

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "turkce-ai-slop-temizleyici"
-version = "1.1.0"
-description = "Türkçe metinler için TDK uyumlu AI slop denetleyicisi, Türkçe SEO anahtar kelime araştırıcı/optimizasyoncu, %100 Keyword-Lock korumalı temizlik ve etkileşimli HTML Human-in-the-Loop (HITL) artımlı revizyon ve rephrase stüdyosu."
+version = "1.2.0"
+description = "Türkçe metinler için TDK 12. baskı uyumlu AI slop ve düz çeviri denetleyicisi, Türkçe SEO anahtar kelime aracı, %100 Keyword-Lock korumalı temizlik ve sade HTML inceleme + rephrase arayüzü."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "koraybaysoy" }]

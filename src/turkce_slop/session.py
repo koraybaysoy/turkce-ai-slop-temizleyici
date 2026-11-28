@@ -1,4 +1,4 @@
-"""Human-in-the-Loop (HITL) çoklu metin inceleme, yorumlama, artımlı revizyon ve rephrase oturum yönetimi."""
+"""Human-in-the-Loop (HITL) çoklu metin inceleme, yorumlama, adım adım düzeltme ve rephrase oturum yönetimi."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from .utils import atomic_write_text, safe_join, slugify, utc_now_iso
 
 
 class SessionStore:
-    """Yerel disk üzerinde güvenli, atomik JSON oturum saklama ve artımlı revizyon yöneticisi."""
+    """Yerel disk üzerinde güvenli, atomik JSON oturum saklama ve adım adım düzeltme yöneticisi."""
 
     def __init__(self, base_dir: Path | str = DEFAULT_SESSIONS_DIR) -> None:
         self.base_dir = Path(base_dir)
@@ -267,7 +267,7 @@ class SessionStore:
         block_id: str,
         new_text: str,
         author: str = "agent",
-        summary: str = "Artımlı revizyon",
+        summary: str = "Adım adım düzeltme",
         resolved_comment_ids: list[str] | None = None,
         agent_note: str = "",
         context: str | None = None,
@@ -511,7 +511,7 @@ class SessionStore:
         }
 
     def build_feedback_brief(self, session: ReviewSession) -> dict[str, Any]:
-        """AI ajanının artımlı revizyon yapması için açık yorumları ve bulguları derler."""
+        """AI ajanının adım adım düzeltme yapması için açık yorumları ve bulguları derler."""
         open_comments = [c for c in session.comments if c.status == "open"]
         by_block: dict[str, list[InlineComment]] = {}
         for c in open_comments:
