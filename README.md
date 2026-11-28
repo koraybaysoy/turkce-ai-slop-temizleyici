@@ -2,7 +2,7 @@
 
 # Türkçe AI Slop Temizleyici
 
-**Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve TDK kuralları çerçevesindeki yazım hatalarını temizler ve sıfırdan akıcı Türkçe metin yazdırır. İçerik için anahtar kelime araştırır, kullanmaya karar verdiği en uygun SEO kelimelerini bozmadan temizlik yapar ve sade bir HTML sayfasında metin seçip yorumlayarak adım adım düzeltmeni sağlar.**
+**Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve TDK kuralları çerçevesindeki yazım hatalarını temizler ve sıfırdan akıcı metinler yazdırır. İçerik için anahtar kelime araştırır, kullanmaya karar verdiği en uygun SEO kelimelerini bozmadan temizlik yapar ve sade bir HTML sayfasında metin seçip yorumlayarak adım adım düzeltmeni sağlar.**
 
 <p>
   <strong>Türkçe</strong> ·
