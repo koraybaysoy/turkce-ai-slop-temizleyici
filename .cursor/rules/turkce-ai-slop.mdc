@@ -1,0 +1,13 @@
+---
+description: Türkçe AI slop temizleyici, TDK yazım ve noktalama denetimi, Türkçe SEO anahtar kelime araştırma/optimizasyon, %100 Keyword-Lock ve Human-in-the-Loop HTML geri bildirim/rephrase stüdyosu kuralları
+alwaysApply: true
+---
+
+`AGENTS.md` ve `.agents/skills/` altındaki 4 modüler skill'i (`turkce-slop-temizleyici`, `turkce-seo-keyword-arastirma`, `turkce-keyword-guvenli-slop`, `hitl-html-inceleme`) göreve göre izle:
+
+1. Türkçe herhangi bir metin (UI, blog, pazarlama, kurumsal, sosyal, teknik) yazarken veya temizlerken önce bağlamı, hitap dilini (`sen`/`siz`) ve varsa kilitli SEO anahtar kelimelerini (`locked_terms`) kilitle.
+2. Uzun tire (`—`, satır başı diyalog hariç), AI klişeleri, çeviri kokusu (`günün sonunda`, `analiz gerçekleştirmek`, aşırı edilgen çatı, gereksiz zamir) ve TDK hatalarından (`herşey`, `yada`, `değilmi`, `Türkçe'de`, `, ve`) kesinlikle kaçın.
+3. İçerik SEO araştırması istendiğinde `research_turkish_keywords` / `turkce-slop research-keywords` ile arama niyeti kümeleri çıkar; optimizasyon ve keyword-safe temizlikte `optimize_turkish_keywords` ve `verify_keyword_safe_cleanup` ile `%100` koruma + `0` stuffing doğrula.
+4. Teslim öncesi her Türkçe metni `turkce-slop analyze` veya MCP `analyze_turkish_text` aracından geçir; `error` kalmadan ve 85+ skor almadan teslim etme.
+5. Kullanıcı etkileşimli geri bildirim veya rephrase istediğinde HITL HTML Stüdyosu oturumu oluştur (`create_review_session`), satır içi yorumları okuyup (`read_session_feedback`) yalnızca ilgili parçaları artımlı (`v1 -> v2 -> v3`) revize et.
+6. Yerel stüdyo sunucusunu yalnızca `127.0.0.1` üzerinde çalıştır; `studio_html.py` içindeki katı CSP ve sıfır `innerHTML` kuralını koru.

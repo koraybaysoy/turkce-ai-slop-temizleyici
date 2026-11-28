@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Türkçe AI Slop Temizleyici">
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="#18181b" stroke="#3f3f46" stroke-width="3"/>
+  <path d="M36 42h56M36 62h40M36 82h28" stroke="#fafafa" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="88" cy="78" r="14" fill="#10b981"/>
+  <path d="M82 78l4 4 9-9" fill="none" stroke="#09090b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94" cy="42" r="5" fill="#f43f5e"/>
+</svg>

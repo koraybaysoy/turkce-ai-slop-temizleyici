@@ -1,0 +1,125 @@
+"""Türkçe AI slop, çeviri kokusu, TDK yazım/noktalama ve güvenli temizleyici testleri."""
+
+from __future__ import annotations
+
+from turkce_slop.analyzer import analyze_text, compute_word_diff, quick_clean_text
+from turkce_slop.utils import preserve_turkish_case, tr_lower, tr_upper
+
+
+def test_turkish_case_helpers_preserve_exact_length() -> None:
+    sample = "İSTANBUL IŞIKLI İŞLETME ÇĞIÖŞÜ"
+    lowered = tr_lower(sample)
+    assert len(lowered) == len(sample)
+    assert lowered == "istanbul ışıklı işletme çğıöşü"
+    assert tr_upper(lowered) == sample
+    assert preserve_turkish_case("Herşey", "her şey") == "Her şey"
+    assert preserve_turkish_case("HERŞEY", "her şey") == "HER ŞEY"
+    assert preserve_turkish_case("İngilizce'de", "İngilizcede") == "İngilizcede"
+
+
+def test_detects_ai_cliches_translationese_and_em_dash() -> None:
+    slop = (
+        "Günümüzün hızla değişen dijital dünyasında bu araç benzersiz bir deneyim sunuyor — "
+        "sadece iş akışını değil, aynı zamanda ekibini de bir üst seviyeye taşıyor. "
+        "Günün sonunda analiz gerçekleştirmek kritik bir rol oynuyor."
+    )
+    res = analyze_text(slop, context="pazarlama", tone="sen")
+    codes = {i.code for i in res.issues}
+    assert not res.passed
+    assert res.score < 50
+    assert "EM_DASH_SLOP" in codes
+    assert "AI_CLICHE" in codes
+    assert "BINARY_CONTRAST" in codes
+    assert "TRANSLATIONESE" in codes
+    # Span ofsetlerinin orijinal metinle hizalı olduğunu doğrula
+    for issue in res.issues:
+        if issue.start >= 0 and issue.end > issue.start:
+            assert 0 <= issue.start < issue.end <= len(slop)
+
+
+def test_dialogue_line_start_em_dash_is_allowed_by_tdk() -> None:
+    dialogue = "— Yarın saat 14.30'da buluşuyoruz.\n— Tamam, not aldım."
+    res = analyze_text(dialogue, context="blog")
+    codes = {i.code for i in res.issues}
+    assert "EM_DASH_SLOP" not in codes
+
+
+def test_tdk_spelling_punctuation_and_12th_edition_checks() -> None:
+    text = (
+        "Herşey yolunda yada öyle görünüyor , ve Türkçe'de TDK'ya göre unvan yazımı değişti. "
+        "Farketmek için % 20 daha fazla süre ayırmak değilmi?"
+    )
+    res = analyze_text(text, context="genel")
+    codes = {i.code for i in res.issues}
+    assert "TDK_SPELLING" in codes
+    assert "TDK_COMMA_BEFORE_CONJ" in codes
+    assert "SPACE_BEFORE_PUNCT" in codes
+    assert "TDK_PERCENT_SPACE" in codes
+
+    cleaned = quick_clean_text(text, context="genel")
+    out = cleaned["cleaned_text"]
+    assert "Her şey" in out
+    assert "ya da" in out
+    assert "Türkçede" in out
+    assert "TDK'ye" in out
+    assert "ünvan" in out
+    assert "Fark etmek" in out
+    assert "değil mi" in out
+    assert "%20" in out
+    assert ", ve" not in out
+
+
+def test_pronoun_mixing_and_ui_context_rules() -> None:
+    ui_text = (
+        "Geçersiz şifre girdiniz! İşleminiz tamamlanamadı. "
+        "Bildirim almamayı kapatmak istemiyor musun? Şifreni yenile."
+    )
+    res = analyze_text(ui_text, context="ui", tone="sen")
+    codes = {i.code for i in res.issues}
+    assert "TR_PRONOUN_MIX" in codes
+    assert "UI_BLAMING_ERROR" in codes
+    assert "UI_DOUBLE_NEGATIVE" in codes
+
+
+def test_keyword_lock_preserves_required_terms_and_flags_missing() -> None:
+    text = "İnternetsiz 150 bölümde blokları birleştir ve yüksek puan topla."
+    ok = analyze_text(text, context="pazarlama", locked_terms=["blokları", "150 bölüm"])
+    assert ok.missing_locked_terms == []
+    assert ok.passed
+
+    missing = analyze_text(text, context="pazarlama", locked_terms=["bütçe takibi"])
+    assert missing.missing_locked_terms == ["bütçe takibi"]
+    assert not missing.passed
+    assert any(i.code == "LOCKED_TERM_MISSING" for i in missing.issues)
+
+
+def test_clean_natural_turkish_passes_with_high_score() -> None:
+    natural = (
+        "Harcamalarını 3 saniyede gir. Ay sonunda paranın nereye gittiğini tek ekranda gör. "
+        "Fiş fotoğrafı ekle, aylık limit koy ve bütçeni aşmadan uyarı al."
+    )
+    res = analyze_text(natural, context="pazarlama", tone="sen")
+    assert res.passed
+    assert res.score >= 90
+    assert res.slop_level == "temiz"
+
+
+def test_code_blocks_and_urls_are_ignored_for_punctuation_checks() -> None:
+    tech = (
+        "Sunucuyu başlatmak için `turkce-slop studio --port 8765`, `analyze` ve `clean` komutlarını çalıştır. "
+        "Belgeler için https://example.com/14:30/test,ve adresine bak.\n\n"
+        "<p><img src=\"a.png\" alt=\"a\"></p>\n"
+        "```python\n"
+        "x = 'herşey — yada'\n"
+        "```\n"
+    )
+    res = analyze_text(tech, context="teknik")
+    assert res.passed
+    assert res.score >= 95
+
+
+def test_word_diff_captures_deletions_and_insertions() -> None:
+    diff = compute_word_diff("Benzersiz bir deneyim sunar.", "Süreyi yarıya indirir.")
+    ops = {chunk["op"] for chunk in diff}
+    assert "delete" in ops
+    assert "insert" in ops

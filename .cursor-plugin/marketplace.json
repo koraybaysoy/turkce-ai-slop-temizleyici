@@ -1,0 +1,12 @@
+{
+  "name": "koraybaysoy-turkce-ai-slop-temizleyici",
+  "displayName": "Türkçe AI Slop Temizleyici",
+  "description": "Türkçe metinlerde AI slop ve çeviri kokusu temizleme, TDK denetimi ve etkileşimli HTML HITL + Rephrase stüdyosu.",
+  "publisher": "koraybaysoy",
+  "plugins": [
+    {
+      "name": "turkce-ai-slop-temizleyici",
+      "path": "./"
+    }
+  ]
+}

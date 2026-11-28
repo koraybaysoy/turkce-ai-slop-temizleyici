@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turkce-ai-slop-temizleyici"
+version = "1.1.0"
+description = "Türkçe metinler için TDK uyumlu AI slop denetleyicisi, Türkçe SEO anahtar kelime araştırıcı/optimizasyoncu, %100 Keyword-Lock korumalı temizlik ve etkileşimli HTML Human-in-the-Loop (HITL) artımlı revizyon ve rephrase stüdyosu."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "koraybaysoy" }]
+requires-python = ">=3.11"
+keywords = [
+    "turkish",
+    "turkce",
+    "ai-slop",
+    "tdk",
+    "copywriting",
+    "ux-writing",
+    "human-in-the-loop",
+    "rephrase",
+    "mcp",
+    "ai-agent",
+    "skills",
+]
+dependencies = [
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+turkce-slop = "turkce_slop.cli:main"
+turkce-slop-mcp = "turkce_slop.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
