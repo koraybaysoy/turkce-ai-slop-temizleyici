@@ -1,7 +1,7 @@
 {
   "name": "turkce-ai-slop-temizleyici",
   "displayName": "Türkçe AI Slop Temizleyici, SEO Keyword ve HTML İnceleme",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Türkçe metinlerdeki yapay zeka klişelerini, düz çeviri ifadelerini ve TDK yazım hatalarını temizler; içerik için anahtar kelime araştırıp %100 Keyword-Lock korumasıyla temizlik yapar ve sade HTML sayfasında metin seçip yorumlayarak adım adım revizyon sunar.",
   "author": "koraybaysoy",
   "logo": "assets/icon.png",

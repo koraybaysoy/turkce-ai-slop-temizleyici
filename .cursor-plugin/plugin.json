@@ -3,7 +3,7 @@
   "name": "turkce-ai-slop-temizleyici",
   "displayName": "Türkçe AI Slop Temizleyici, SEO Keyword ve HTML İnceleme",
   "description": "Türkçe metinler, UI/UX mikro-metinleri, blog yazıları ve teknik belgeler için TDK uyumlu AI slop ve düz çeviri temizleyici, SEO anahtar kelime aracı, %100 Keyword-Lock korumalı temizlik ve sade HTML inceleme + rephrase sayfası.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "koraybaysoy",
   "author": {
     "name": "koraybaysoy",

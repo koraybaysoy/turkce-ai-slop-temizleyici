@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "turkce-ai-slop-temizleyici"
-version = "1.2.0"
+version = "1.3.0"
 description = "Türkçe metinler için TDK 12. baskı uyumlu AI slop ve düz çeviri denetleyicisi, Türkçe SEO anahtar kelime aracı, %100 Keyword-Lock korumalı temizlik ve sade HTML inceleme + rephrase arayüzü."
 readme = "README.md"
 license = { text = "MIT" }
