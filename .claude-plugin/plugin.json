@@ -11,6 +11,22 @@
   "repository": "https://github.com/koraybaysoy/turkce-ai-slop-temizleyici",
   "license": "MIT",
   "icon": "assets/icon.png",
+  "mcpServers": {
+    "turkce-ai-slop-temizleyici": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "--quiet",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "turkce-slop-mcp"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"
+      }
+    }
+  },
   "keywords": [
     "turkish",
     "turkce",

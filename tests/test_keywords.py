@@ -40,6 +40,40 @@ def test_turkish_morphological_keyword_matching_and_softening() -> None:
     assert len(hits_kitap) == 1  # 'kitabın' yumuşama eşleşmesi
 
 
+def test_keyword_lock_accepts_only_inflectional_suffixes() -> None:
+    # Yapım ekiyle (-çi, -lik) kelimenin kendisi değişir: korunmuş sayılmamalı
+    assert find_keyword_matches("Bütçe takipçisi uygulaması.", "bütçe takibi") == []
+    assert find_keyword_matches("Kitaplık dolu.", "kitap") == []
+    # Kısa kelime başka bir kelimenin önekiyle eşleşmemeli
+    assert find_keyword_matches("Yeni araba aldım.", "ara") == []
+    # Çekim ekleri, kaynaştırma ünsüzü ve kesme işareti serbest
+    text = (
+        "Bütçe takibinde, bütçe takibiyle ve bütçe takiplerini konuştuk. "
+        "Kitaplarımızdan, API'ye ve API’den gelen veriler."
+    )
+    assert len(find_keyword_matches(text, "bütçe takibi")) == 3
+    assert len(find_keyword_matches(text, "kitap")) == 1
+    assert len(find_keyword_matches(text, "API")) == 2
+    # Düzeltme işareti (â, î, û) aynı kelime sayılır ve ofsetler korunur
+    hits = find_keyword_matches("Yapay zekânın etkisi.", "yapay zeka")
+    assert hits == [(0, len("Yapay zekânın"))]
+
+
+def test_verify_keyword_preservation_reports_count_drops() -> None:
+    before = "Bütçe takibi kolay. Bütçe takibi hızlı. Bütçe takibi ücretsiz."
+    after = "Bütçe takibi kolay, hızlı ve ücretsiz."
+    out = verify_keyword_preservation(before, after, ["bütçe takibi"], context="pazarlama")
+    assert out["retention_pct"] == 100.0
+    assert out["count_drops"] == ["bütçe takibi"]
+    assert out["per_keyword"][0]["count_dropped"] is True
+
+    changed = verify_keyword_preservation(
+        before, "Bütçe takipçisi kolay ve hızlı.", ["bütçe takibi"], context="pazarlama"
+    )
+    assert changed["lost_keywords"] == ["bütçe takibi"]
+    assert changed["passed"] is False
+
+
 def test_offline_keyword_research_produces_intent_clusters_and_locked_list() -> None:
     data = research_keywords("bütçe takibi uygulaması", context="pazarlama", limit=18, live=False)
     assert data["recommended_primary"] == "bütçe takibi uygulaması"

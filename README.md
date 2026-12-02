@@ -93,6 +93,8 @@ npx skills add https://github.com/koraybaysoy/turkce-ai-slop-temizleyici --skill
 /plugin install turkce-ai-slop-temizleyici --marketplace koraybaysoy/turkce-ai-slop-temizleyici
 ```
 
+MCP sunucusu [`uv`](https://docs.astral.sh/uv/) ile başlar, bu yüzden makinende `uv` kurulu olmalı. İlk açılışta bağımlılıklar `uv.lock` dosyasına göre plugin veri klasörüne kurulur (yaklaşık 20 saniye), sonraki açılışlar hızlıdır.
+
 ### 3. Claude Code Global MCP Sunucusu (Her Projeden Kullan)
 `setup.ps1` veya `setup.sh` çalıştırdıktan sonra MCP sunucusunu kullanıcı genelinde kaydedebilirsin:
 

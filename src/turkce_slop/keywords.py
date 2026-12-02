@@ -151,18 +151,52 @@ def _stem_variants(term: str) -> list[str]:
     return uniq
 
 
+# Keyword-Lock'ta serbest bırakılan ekler yalnızca çekim ekleridir (çoğul, iyelik, hal, -ki, ek-fiil).
+# Yapım ekleri (-çi, -lik, -sız, -la...) kelimenin anlamını değiştirdiği için kabul edilmez:
+# 'bütçe takipçisi' artık 'bütçe takibi' sayılmaz, 'ara' da 'araba' ile eşleşmez.
+_INFLECTIONAL_SUFFIXES: tuple[str, ...] = (
+    # çoğul
+    "lar", "ler",
+    # iyelik
+    "ımız", "imiz", "umuz", "ümüz", "mız", "miz", "muz", "müz",
+    "ınız", "iniz", "unuz", "ünüz", "nız", "niz", "nuz", "nüz",
+    "ları", "leri", "sı", "si", "su", "sü",
+    "ım", "im", "um", "üm", "ın", "in", "un", "ün", "m", "n",
+    "ı", "i", "u", "ü",
+    # hal ekleri ve kaynaştırma ünsüzlü biçimleri
+    "nın", "nin", "nun", "nün",
+    "yı", "yi", "yu", "yü", "nı", "ni", "nu", "nü",
+    "ya", "ye", "na", "ne", "a", "e",
+    "nda", "nde", "da", "de", "ta", "te",
+    "ndan", "nden", "dan", "den", "tan", "ten",
+    "yla", "yle", "la", "le",
+    # -ki ve ek-fiil
+    "ndaki", "ndeki", "daki", "deki", "taki", "teki", "ki",
+    "dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür",
+)
+_SUFFIX_CHAIN = "(?:" + "|".join(sorted(_INFLECTIONAL_SUFFIXES, key=len, reverse=True)) + ")*"
+_WORD_CHARS = "A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ0-9"
+# Düzeltme işaretli harfler (zekâ, millî) aynı kelime sayılır; 1:1 dönüşüm ofsetleri korur
+_CIRCUMFLEX_TABLE = str.maketrans("âîûÂÎÛ", "aiuaiu")
+
+
 def find_keyword_matches(text: str, keyword: str) -> list[tuple[int, int]]:
-    """Sondan eklemeli Türkçe metinde anahtar kelimenin tüm karakter aralıklarını döndürür."""
+    """Sondan eklemeli Türkçe metinde anahtar kelimenin tüm karakter aralıklarını döndürür.
+
+    Kelimeden sonra yalnızca çekim ekleri (isteğe bağlı kesme işaretiyle) kabul edilir.
+    """
     if not text or not keyword or not keyword.strip():
         return []
-    text_low = tr_lower(text)
+    text_low = tr_lower(text).translate(_CIRCUMFLEX_TABLE)
+    keyword = keyword.translate(_CIRCUMFLEX_TABLE)
     matches: list[tuple[int, int]] = []
     seen_starts: set[int] = set()
 
     for variant in _stem_variants(keyword):
         escaped = re.escape(variant)
-        # Sözcük sınırında başlasın; sonuna doğal Türkçe çekim/yapım ekleri gelebilir
-        pat = re.compile(rf"(?<![A-Za-zÇĞİÖŞÜçğıöşü0-9]){escaped}[a-zçğıöşü']*")
+        pat = re.compile(
+            rf"(?<![{_WORD_CHARS}]){escaped}(?:['’]?{_SUFFIX_CHAIN})(?![{_WORD_CHARS}])"
+        )
         for m in pat.finditer(text_low):
             if m.start() not in seen_starts:
                 seen_starts.add(m.start())
@@ -414,7 +448,7 @@ def optimize_keywords(
         in_sub = bool(find_keyword_matches(sub_joined, kw))
         in_intro = bool(find_keyword_matches(first_100_words_str, kw))
 
-        # Yakın tekrar (keyword stuffing) kontrolü: 120 karakter içinde aynı öbek arka arkaya 2+ kez
+        # Yakın tekrar (keyword stuffing) kontrolü: 45 karakter içinde aynı öbek arka arkaya 2+ kez
         close_repeat = any((positions[i + 1][0] - positions[i][1]) < 45 for i in range(len(positions) - 1))
 
         if count == 0:
@@ -498,17 +532,23 @@ def verify_keyword_preservation(
 
     per_keyword: list[dict[str, Any]] = []
     lost: list[str] = []
+    count_drops: list[str] = []
     for kw in locked:
         b_cnt = len(find_keyword_matches(mask_code_and_urls(before_text), kw))
         a_cnt = len(find_keyword_matches(mask_code_and_urls(after_text), kw))
         preserved = a_cnt > 0
+        # Tekrarın azalması stuffing temizliği olabilir; PASS'i bozmaz ama kullanıcıya bildirilir
+        count_dropped = preserved and a_cnt < b_cnt
         if not preserved:
             lost.append(kw)
+        if count_dropped:
+            count_drops.append(kw)
         per_keyword.append({
             "keyword": kw,
             "before_count": b_cnt,
             "after_count": a_cnt,
             "preserved": preserved,
+            "count_dropped": count_dropped,
         })
 
     retention_pct = round(((len(locked) - len(lost)) / len(locked)) * 100.0, 1) if locked else 100.0
@@ -520,6 +560,7 @@ def verify_keyword_preservation(
         "locked_count": len(locked),
         "preserved_count": len(locked) - len(lost),
         "lost_keywords": lost,
+        "count_drops": count_drops,
         "stuffing_alerts": after_opt["stuffing_alerts"],
         "before_naturalness_score": before_slop.score,
         "after_naturalness_score": after_opt["naturalness_score"],

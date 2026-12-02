@@ -1,11 +1,8 @@
 {
   "mcpServers": {
     "turkce-ai-slop-temizleyici": {
-      "command": "python",
-      "args": ["-m", "turkce_slop.mcp_server"],
-      "env": {
-        "PYTHONPATH": "src"
-      }
+      "command": "uv",
+      "args": ["run", "--frozen", "--quiet", "--directory", ".", "turkce-slop-mcp"]
     }
   }
 }
